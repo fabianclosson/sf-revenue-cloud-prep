@@ -103,19 +103,22 @@ export function TheoryIndex({
               </span>
               <Link
                 href={lessonHref(lesson.slug, started ? state.slide : 1)}
-                className="block rounded-3xl border border-line bg-elevated p-5 hover:border-primary"
+                className="block max-w-full rounded-3xl border border-line bg-elevated p-5 hover:border-primary"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm text-ink-muted">
                       Lesson {lesson.number} of {lessons.length}
                       {lesson.weight ? ` · ${lesson.weight}% of the exam` : ""}
                     </p>
                     <h2 className="mt-1 font-serif text-2xl">
-                      {lesson.number}. {lesson.title}
+                      {lesson.number}.{"\u00A0"}
+                      {lesson.title}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{label}</span>
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+                    {label}
+                  </span>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-ink-muted">{lesson.summary}</p>
                 <p className="mt-3 text-sm text-ink-muted">

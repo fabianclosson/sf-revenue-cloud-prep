@@ -159,7 +159,8 @@ export function LessonPlayer({
             {lesson.weight ? ` · ${lesson.weight}%` : ""}
           </p>
           <h1 className="font-serif text-3xl">
-            {lessonNumber}. {lesson.title}
+            {lessonNumber}.{"\u00A0"}
+            {lesson.title}
           </h1>
         </div>
         <p className="rounded-full bg-muted px-3 py-1 text-sm tabular-nums" aria-live="polite">
