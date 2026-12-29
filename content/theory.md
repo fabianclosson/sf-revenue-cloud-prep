@@ -39,8 +39,8 @@ Paraphrased from public community posts, practitioner blogs and one candidate vi
 - Retake waits get longer after more than one failure, so treat the first attempt as the one that counts [5].
 
 ### Resources, ranked by how often the community points to them
-1. **Official exam guide and the "Prepare for Your Salesforce Revenue Management Consultant" trail**, plus the hands-on Trailhead modules (catalog, pricing, configurator, assets, orchestration, billing) [2][10][11].
-2. **A hands-on Revenue Cloud org**, used alongside the modules rather than after them [2][3][4][5].
+1. **Official exam guide and the "Prepare for Your Salesforce Revenue Management Consultant" trail**, plus the hands-on Trailhead modules (catalog, pricing, configurator, assets, orchestration, billing) [2][10][11][13].
+2. **A hands-on Revenue Cloud org**, used alongside the modules rather than after them [2][3][4][5][14][16].
 3. **Revenue Management Developer Guide**, especially business API roles and the deployment sequence for configuration data [2].
 4. **Practitioner write-ups from people who sat the exam**, such as Lane Four's seven observations [1][2].
 5. **Timed practice exams in the official format** (scenario-based, some multiple-correct), used to find weak domains [9][12].
@@ -48,11 +48,14 @@ Paraphrased from public community posts, practitioner blogs and one candidate vi
 - Search every product name: Revenue Lifecycle Management (RLM), Revenue Cloud Advanced (RCA), Agentforce Revenue Management (ARM) and Revenue Cloud [2].
 
 ### Hands-on practice
-- **Get an org early.** Options: the free Revenue Cloud Developer Org from the Trailhead "Get Started with Revenue Cloud" page; a scratch org whose definition enables `CoreCpq`; a company sandbox; a partner demo org; the org linked from each Trailhead hands-on module [2][3].
+- **Get an org early.** Options: the free Revenue Cloud Developer Org from the Trailhead "Get Started with Revenue Cloud" page; a scratch org whose definition enables `CoreCpq`; a company sandbox; a partner demo org; the org linked from each Trailhead hands-on module [2][3][14].
+- After signing up, confirm the org really has Revenue Cloud: look for the **Revenue Lifecycle Management** app and the **Revenue Cloud Operations Console**, or look for Revenue Cloud objects in Object Manager [14].
 - **Developer Edition orgs unused for 45 days are deleted.** Log in at least monthly and keep notes or source of the practice build [3].
 - Trailhead modules use special Developer Edition orgs. Use the org each module links to; an org set up for one badge may not work for another [2].
 - **Practice in layers:** catalog, then pricing (context definitions, pricing procedures, decision tables), then the configurator and CML, then quotes, orders, assets and billing [2].
 - **CML needs clicking, not only reading.** It is the steepest new skill for CPQ people, and functional consultants still need to know what it does and where it fits [4].
+- **Context Service and Business Rules Engine have their own learning curve.** A walkthrough of the exam guide calls them out as important technologies to learn deliberately, not as ordinary admin setup [13].
+- One trainer argues that Trailhead modules teach features in isolation, while the exam rewards seeing how catalog, pricing, quotes, orders, assets and billing connect in one implementation [16]. Treat this as a course seller's view, but it matches the "learn in layers, then run the lifecycle end to end" advice above.
 - Also learn how configuration is deployed between orgs, because much of Revenue Cloud is configuration data that moves in a set order [2].
 
 ### Traps
@@ -61,7 +64,9 @@ Paraphrased from public community posts, practitioner blogs and one candidate vi
 - **Choosing a plausible feature in the wrong setup page** [1].
 - **Ignoring who the user is.** The same solution can fit a sales rep and not an operations, finance or admin user [1].
 - **Answering as a configurator instead of a consultant.** Scenarios also test discovery, phased rollout, risk and designing for scale [1].
-- **Older articles quote a 62% pass mark.** The current official guide says 63%.
+- **Older articles quote a 62% pass mark.** The current official guide says 63%. A February 2026 video walkthrough of the exam guide still says 62% [13].
+- **Do not study the old Accredited Professional exam.** The earlier partner credential named Revenue Cloud Consultant Accredited Professional covered legacy CPQ and Billing, not Revenue Cloud on core. It was later renamed CPQ and Billing Consultant Accredited Professional, and the new consultant certification is not an upgrade of it [15][17]. Practice material sold under the Accredited Professional name is the wrong exam.
+- **The exam is offered in English only**, at least as announced at launch [17].
 
 ### Sources
 1. Lane Four, "7 Things to Know If You're Preparing for the Salesforce Revenue Management Consultant Certification" (28 Jan 2026): https://lanefour.com/revenue-ops/7-things-to-know-if-youre-preparing-for-the-salesforce-revenue-cloud-consultant-certification/
@@ -76,6 +81,25 @@ Paraphrased from public community posts, practitioner blogs and one candidate vi
 10. Trailblazer Community, "Revenue Cloud Training": https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000mlibJ0AQ
 11. Irfan Pathan, "Get Ready for the Salesforce Certified Revenue Cloud Consultant Exam!" (LinkedIn article): https://www.linkedin.com/pulse/get-ready-salesforce-certified-revenue-cloud-exam-irfan-pathan-8hcmf
 12. Network Bulls, "How to Prepare for Salesforce Revenue Cloud Consultant Exam?": https://www.networkbulls.com/ask/how-to-prepare-for-salesforce-revenue-cloud-consultant-exam
+13. Inspirate Solution, "Salesforce Revenue cloud consultant certification - Exam guide" (YouTube transcript, 21 Feb 2026): https://www.youtube.com/watch?v=W94lEYp4T70
+14. Inspirate Solution, "Register an org - Salesforce revenue cloud certification" (YouTube transcript, 1 Mar 2026): https://www.youtube.com/watch?v=_3zRDJfcez8
+15. Reddit r/salesforce, "Revenue Cloud Accredited Profesional Certification" (comment that the AP exam covers legacy CPQ and Billing, not RCA): https://www.reddit.com/r/salesforce/comments/1mdnhdw/revenue_cloud_accredited_profesional_certification
+16. The Cloud Update, Revenue Cloud training course page: https://thecloudupdate.co/revenue-cloud-training/
+17. Nobuyuki Watanabe, note.com, "Revenue Cloud Consultant certification launched - English only" (23 Sep 2025): https://note.com/nobuyukiwatanabe/n/n856cb40c7f73
+18. Salesforce Help, current exam guide (Summer '25 alignment, 63%): https://help.salesforce.com/s/articleView?id=005298978&language=en_US&type=1
+19. Stratus Carta, "Revenue Cloud - Winter '26 (258) Release Notes Highlights": https://www.stratuscarta.com/post/revenue-cloud-winter-26-release-notes-highlights
+20. Veloce, "Salesforce Spring '26 Release: What Revenue Cloud Teams Should Know": https://www.veloceapps.com/insights/spring-26-revenue-cloud-features-overview
+21. Trailhead, "Maintain Your Revenue Management Consultant Certification" (Summer '26): https://trailhead.salesforce.com/content/learn/modules/revenue-management-consultant-certification-maintenance-summer-26/maintain-your-revenue-management-consultant-certification
+
+### Exam guide: what changed since launch
+Compared with the launch-era outline reproduced in September 2025 [11], the current guide [18] keeps the same seven domains, the same weights (18 / 14 / 16 / 18 / 11 / 16 / 7), 60 scored questions, 105 minutes and Summer '25 alignment. The changes are naming: the credential is now Revenue Management Consultant, the guide body says "Agentforce Revenue Management", "cross-cloud project execution" became "cross-product project execution", and the recommended Sales Cloud Consultant certification is now listed as Agentforce Sales Consultant. The passing score in launch articles was 62%; the current guide says 63%. No objective was added or removed.
+
+### Newer than Summer '25
+The exam questions align to **Summer '25**. Features released later **may not be on the exam**. Learn them for projects, but do not prefer a newer feature over the Summer '25 behavior when a question describes the earlier design.
+
+- **Winter '26:** guided setup with Salesforce Go; a Product Catalog Management cache; constraint models reachable from product records and conversion of BRE rules to CML; splitting one quote into multiple orders; importing quote lines from CSV; CPI-based price adjustments and renewal uplifts; Delta Pricing, which reprices only changed lines; ramp deals for groups; asset transfer between accounts, orchestrated by DRO [19].
+- **Spring '26:** Promotions became generally available (separate add-on licensing); an admin setting can make Instant Pricing active by default for new quoting sessions; Advanced Approvals allows more conditions per step; billing frequency can differ from pricing frequency [20].
+- **Summer '26 maintenance badge:** constraints for quote groups and ramp segments; loading product defaults into constraints; cloning quotes and orders with related records; product variations; a guided flow for multi-year ramp schedules; early renewal of ramped assets; elevated data access for pricing so users without field-level security cannot see fields the pricing engine uses [21].
 
 ---
 

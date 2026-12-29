@@ -11,6 +11,8 @@ describe("theory content", () => {
       "## Community exam tips",
       "### Topics heavily tested",
       "### Sources",
+      "### Exam guide: what changed since launch",
+      "### Newer than Summer '25",
       "## Coverage checklist (official exam guide → section)",
       "## Domain 1:",
       "## Domain 2:",
