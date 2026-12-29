@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { TheoryArticle } from "@/components/TheoryArticle";
 import { TheoryToc } from "@/components/TheoryToc";
+import { publicUrl } from "@/lib/site";
 import { extractToc, loadTheoryMarkdown } from "@/lib/theory";
 
 export const metadata: Metadata = {
   title: "Study guide",
   description:
     "Complete English study guide for the Salesforce Certified Revenue Management Consultant exam, covering all seven Summer '25 domains and legacy CPQ traps.",
+  alternates: { canonical: publicUrl("/theory") },
+  openGraph: { url: publicUrl("/theory"), images: [publicUrl("/opengraph-image")] },
 };
 
 export default function TheoryPage() {

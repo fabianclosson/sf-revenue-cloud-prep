@@ -3,7 +3,13 @@ import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
 import { DomainBars } from "@/components/DomainBars";
 import { getExamSummaries } from "@/lib/exams";
-import { EXAM_FACTS } from "@/lib/site";
+import { EXAM_FACTS, publicUrl, withBasePath } from "@/lib/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: publicUrl() },
+  openGraph: { url: publicUrl(), images: [publicUrl("/opengraph-image")] },
+};
 
 const facts = [
   { label: "Questions", value: "60 scored", detail: "Up to 5 unscored" },
@@ -49,7 +55,7 @@ export default function HomePage() {
         <aside className="rounded-3xl border border-line bg-elevated p-5 shadow-[var(--shadow)]">
           <div className="mb-4 flex justify-center">
             <Image
-              src="/badge.png"
+              src={withBasePath("/badge.png")}
               alt="Salesforce Certified Revenue Management Consultant badge"
               width={220}
               height={220}

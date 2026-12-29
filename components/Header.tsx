@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -13,7 +14,7 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <Image
-            src="/badge.png"
+            src={withBasePath("/badge.png")}
             alt="Salesforce Certified Revenue Management Consultant badge"
             width={40}
             height={40}
