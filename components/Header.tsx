@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -11,10 +12,15 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm text-white">
-            RC
-          </span>
-          <span className="hidden sm:inline">Rev-Con-201 Prep</span>
+          <Image
+            src="/badge.png"
+            alt="Salesforce Certified Revenue Management Consultant badge"
+            width={40}
+            height={40}
+            className="h-10 w-10"
+            priority
+          />
+          <span className="hidden sm:inline">Revenue Management Consultant</span>
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary">
           {links.map((link) => (

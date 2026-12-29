@@ -1,6 +1,6 @@
 # Rev-Con-201 Prep
 
-Unofficial study site for the **Salesforce Certified Agentforce Revenue Management Consultant** exam (formerly Revenue Cloud Consultant, **Rev-Con-201**, Summer '25).
+Unofficial study site for the **Salesforce Certified Revenue Management Consultant** exam (formerly Revenue Cloud Consultant, **Rev-Con-201**, Summer '25).
 
 The site includes:
 
@@ -36,4 +36,4 @@ Study material lives in `content/`:
 
 ## Disclaimer
 
-This is an unofficial study resource. It is not affiliated with, endorsed by, or sponsored by Salesforce. All practice questions are original and are not taken from the real exam. Salesforce, Agentforce, Revenue Cloud, Trailhead, and related marks are trademarks of Salesforce, Inc.
+This is an unofficial study resource. It is not affiliated with, endorsed by, or sponsored by Salesforce. All practice questions are original and are not taken from the real exam. The certification badge is a Salesforce trademark. Salesforce, Revenue Cloud, Trailhead, and related marks are trademarks of Salesforce, Inc.

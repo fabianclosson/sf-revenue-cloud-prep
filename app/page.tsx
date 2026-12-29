@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
 import { DomainBars } from "@/components/DomainBars";
@@ -16,34 +17,46 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-10">
-      <section className="grid gap-8 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
+      <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             Summer &apos;25 · {EXAM_FACTS.code}
           </p>
           <h1 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
-            Prepare for the Agentforce Revenue Management Consultant exam
+            Prepare for the Salesforce Certified Revenue Management Consultant exam
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-muted">
             Study the seven official domains, then sit four original 60-question
             mock exams modeled on {EXAM_FACTS.title} (formerly {EXAM_FACTS.formerTitle}).
+            The Summer &apos;25 exam guide body refers to this credential as the
+            Agentforce Revenue Management Consultant exam.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/theory"
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
+              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-strong"
             >
               Read the study guide
             </Link>
             <Link
               href="/exams"
-              className="rounded-full border border-line bg-elevated px-5 py-2.5 text-sm font-semibold hover:border-accent"
+              className="rounded-full border border-line bg-elevated px-5 py-2.5 text-sm font-semibold hover:border-primary"
             >
               Start a mock exam
             </Link>
           </div>
         </div>
         <aside className="rounded-3xl border border-line bg-elevated p-5 shadow-[var(--shadow)]">
+          <div className="mb-4 flex justify-center">
+            <Image
+              src="/badge.png"
+              alt="Salesforce Certified Revenue Management Consultant badge"
+              width={220}
+              height={220}
+              className="h-44 w-44 sm:h-52 sm:w-52"
+              priority
+            />
+          </div>
           <h2 className="font-serif text-xl">Exam facts</h2>
           <dl className="mt-4 grid grid-cols-2 gap-3">
             {facts.map((fact) => (
@@ -98,7 +111,7 @@ export default function HomePage() {
       <section>
         <div className="mb-4 flex items-end justify-between gap-4">
           <h2 className="font-serif text-2xl">Mock exams</h2>
-          <Link href="/exams" className="text-sm font-semibold text-accent-strong">
+          <Link href="/exams" className="text-sm font-semibold text-primary">
             View all exams
           </Link>
         </div>
@@ -107,7 +120,7 @@ export default function HomePage() {
             <Link
               key={exam.id}
               href={`/exams/${exam.id}`}
-              className="rounded-3xl border border-line bg-elevated p-5 hover:border-accent"
+              className="rounded-3xl border border-line bg-elevated p-5 hover:border-primary"
             >
               <p className="text-sm text-ink-muted">Mock exam</p>
               <h3 className="mt-1 font-serif text-2xl">Exam {exam.id}</h3>

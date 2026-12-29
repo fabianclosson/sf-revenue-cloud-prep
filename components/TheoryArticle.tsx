@@ -30,7 +30,7 @@ const components: Components = {
           isTrap
             ? "rounded-2xl border border-trap-line bg-trap-bg px-4 py-3 text-[0.98rem] leading-7 text-ink"
             : isMindset
-              ? "rounded-2xl border border-accent/30 bg-accent-soft px-4 py-3 text-[0.98rem] leading-7"
+              ? "rounded-2xl border border-cloud/30 bg-cloud-soft px-4 py-3 text-[0.98rem] leading-7"
               : "rounded-2xl border border-line bg-muted/60 px-4 py-3"
         }
       >

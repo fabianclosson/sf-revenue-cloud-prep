@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { examId } = await params;
   return {
     title: `Mock Exam ${examId}`,
-    description: `Original 60-question mock exam ${examId} for the Salesforce Certified Agentforce Revenue Management Consultant exam (Rev-Con-201).`,
+    description: `Original 60-question mock exam ${examId} for the Salesforce Certified Revenue Management Consultant exam (Rev-Con-201).`,
   };
 }
 
