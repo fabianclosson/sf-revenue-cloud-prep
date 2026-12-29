@@ -22,6 +22,10 @@ describe("theory lessons", () => {
     }
     assert.ok(LESSONS.some((lesson) => lesson.slug === "start"));
     assert.ok(LESSONS.some((lesson) => lesson.slug === "cheat-sheet"));
+    assert.deepEqual(
+      LESSONS.map((lesson) => lesson.slug),
+      ["start", "platform", "readiness", "catalog", "cpq", "contracts", "assets", "invoices", "cheat-sheet"],
+    );
   });
 
   it("keeps each lesson short, with a takeaway and a quick check", () => {
@@ -47,7 +51,9 @@ describe("theory progress", () => {
     const slugs = LESSONS.map((lesson) => lesson.slug);
     let progress = emptyProgress();
     progress = recordSlide(progress, "cpq", 5);
-    assert.deepEqual(resumeTarget(progress, slugs), { slug: "cpq", slide: 5 });
+    assert.deepEqual(resumeTarget(progress, slugs), { slug: "start", slide: 1 });
+    progress = markLessonComplete(progress, "start", 3);
+    assert.deepEqual(resumeTarget(progress, slugs), { slug: "platform", slide: 1 });
     progress = markLessonComplete(progress, "start", 4);
     progress = markLessonComplete(progress, "platform", 4);
     assert.equal(completionPercent(progress, slugs), Math.round((2 / slugs.length) * 100));

@@ -26,3 +26,8 @@ export const LESSON_SLUGS = LESSONS.map((lesson) => lesson.slug);
 export function getLesson(slug: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.slug === slug);
 }
+
+export function lessonNumber(slug: string): number {
+  return LESSON_SLUGS.indexOf(slug) + 1;
+}
+

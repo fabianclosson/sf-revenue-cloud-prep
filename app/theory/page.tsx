@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TheoryIndex } from "@/components/TheoryIndex";
-import { LESSONS } from "@/content/lessons";
+import { LESSONS, lessonNumber } from "@/content/lessons";
 import { lessonSlideCount } from "@/lib/lessons";
 import { publicUrl } from "@/lib/site";
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 export default function TheoryPage() {
   const lessons = LESSONS.map((lesson) => ({
     slug: lesson.slug,
+    number: lessonNumber(lesson.slug),
     title: lesson.title,
     summary: lesson.summary,
     weight: lesson.weight,

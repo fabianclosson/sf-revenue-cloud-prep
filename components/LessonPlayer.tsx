@@ -24,11 +24,15 @@ export function LessonPlayer({
   requestedSlide,
   resume,
   nextLesson,
+  lessonNumber,
+  lessonCount,
 }: {
   lesson: Lesson;
   requestedSlide: number | null;
   resume: boolean;
-  nextLesson: { slug: string; title: string } | null;
+  lessonNumber: number;
+  lessonCount: number;
+  nextLesson: { slug: string; title: string; number: number } | null;
 }) {
   const router = useRouter();
   const total = lessonSlideCount(lesson);
@@ -151,9 +155,12 @@ export function LessonPlayer({
             <Link href="/theory" className="font-semibold text-primary">
               Theory
             </Link>
+            {` · Lesson ${lessonNumber} of ${lessonCount}`}
             {lesson.weight ? ` · ${lesson.weight}%` : ""}
           </p>
-          <h1 className="font-serif text-3xl">{lesson.title}</h1>
+          <h1 className="font-serif text-3xl">
+            {lessonNumber}. {lesson.title}
+          </h1>
         </div>
         <p className="rounded-full bg-muted px-3 py-1 text-sm tabular-nums" aria-live="polite">
           {ready ? `${slide}/${total}` : `–/${total}`}
@@ -247,10 +254,10 @@ export function LessonPlayer({
               You reached the end of {lesson.title}. Mark it complete to update your theory progress.
               You can reopen any slide later.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-col gap-3">
               <button
                 type="button"
-                className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold"
                 onClick={completeLesson}
               >
                 {completed ? "Lesson marked complete" : "Mark lesson complete"}
@@ -258,12 +265,15 @@ export function LessonPlayer({
               {nextLesson ? (
                 <Link
                   href={lessonHref(nextLesson.slug)}
-                  className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold"
+                  className="rounded-full bg-accent px-5 py-3 text-center text-base font-semibold text-accent-ink"
                 >
-                  Next: {nextLesson.title}
+                  Next lesson: {nextLesson.number}. {nextLesson.title}
                 </Link>
               ) : (
-                <Link href="/exams" className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold">
+                <Link
+                  href="/exams"
+                  className="rounded-full bg-accent px-5 py-3 text-center text-base font-semibold text-accent-ink"
+                >
                   Take a mock exam
                 </Link>
               )}

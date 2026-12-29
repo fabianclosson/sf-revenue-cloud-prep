@@ -16,7 +16,12 @@ import {
 export function TheoryIndex({
   lessons,
 }: {
-  lessons: Array<Pick<Lesson, "slug" | "title" | "summary" | "weight" | "minutes"> & { slides: number }>;
+  lessons: Array<
+    Pick<Lesson, "slug" | "title" | "summary" | "weight" | "minutes"> & {
+      number: number;
+      slides: number;
+    }
+  >;
 }) {
   const [progress, setProgress] = useState<TheoryProgress>(emptyProgress());
   const [ready, setReady] = useState(false);
@@ -79,34 +84,48 @@ export function TheoryIndex({
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {lessons.map((lesson) => {
+      <ol className="relative space-y-4">
+        {lessons.map((lesson, index) => {
           const state = lessonState(progress, lesson.slug);
           const started = Boolean(progress.lessons[lesson.slug]);
           const label = state.completed ? "Complete" : started ? `Slide ${state.slide} of ${lesson.slides}` : "Not started";
+          const last = index === lessons.length - 1;
           return (
-            <Link
-              key={lesson.slug}
-              href={lessonHref(lesson.slug, started ? state.slide : 1)}
-              className="rounded-3xl border border-line bg-elevated p-5 hover:border-primary"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm text-ink-muted">
-                    {lesson.weight ? `${lesson.weight}% of the exam` : "Study lesson"}
-                  </p>
-                  <h2 className="mt-1 font-serif text-2xl">{lesson.title}</h2>
+            <li key={lesson.slug} className="relative pl-12">
+              {!last ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[1.15rem] top-10 h-[calc(100%+0.25rem)] w-px bg-line"
+                />
+              ) : null}
+              <span className="absolute left-0 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+                {lesson.number}
+              </span>
+              <Link
+                href={lessonHref(lesson.slug, started ? state.slide : 1)}
+                className="block rounded-3xl border border-line bg-elevated p-5 hover:border-primary"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm text-ink-muted">
+                      Lesson {lesson.number} of {lessons.length}
+                      {lesson.weight ? ` · ${lesson.weight}% of the exam` : ""}
+                    </p>
+                    <h2 className="mt-1 font-serif text-2xl">
+                      {lesson.number}. {lesson.title}
+                    </h2>
+                  </div>
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{label}</span>
                 </div>
-                <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{label}</span>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-ink-muted">{lesson.summary}</p>
-              <p className="mt-3 text-sm text-ink-muted">
-                {lesson.slides} slides · about {lesson.minutes} min
-              </p>
-            </Link>
+                <p className="mt-3 text-sm leading-6 text-ink-muted">{lesson.summary}</p>
+                <p className="mt-3 text-sm text-ink-muted">
+                  {lesson.slides} slides · about {lesson.minutes} min
+                </p>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </div>
   );
 }

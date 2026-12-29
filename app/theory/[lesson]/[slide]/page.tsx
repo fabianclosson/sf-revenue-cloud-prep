@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/LessonPlayer";
-import { LESSONS, getLesson } from "@/content/lessons";
+import { LESSONS, getLesson, lessonNumber } from "@/content/lessons";
 import { lessonSlideCount } from "@/lib/lessons";
 import { publicUrl } from "@/lib/site";
 
@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!lesson) return {};
   const path = `/theory/${lesson.slug}/${slide}`;
   return {
-    title: `${lesson.title} · slide ${slide}`,
+    title: `${lessonNumber(lesson.slug)}. ${lesson.title} · slide ${slide}`,
     description: lesson.summary,
     alternates: { canonical: publicUrl(path) },
     openGraph: { url: publicUrl(path), images: [publicUrl("/opengraph-image")] },
@@ -52,7 +52,13 @@ export default async function LessonSlidePage({
       lesson={lesson}
       requestedSlide={slideNumber}
       resume={false}
-      nextLesson={next ? { slug: next.slug, title: next.title } : null}
+      lessonNumber={lessonNumber(lesson.slug)}
+      lessonCount={LESSONS.length}
+      nextLesson={
+        next
+          ? { slug: next.slug, title: next.title, number: lessonNumber(next.slug) }
+          : null
+      }
     />
   );
 }

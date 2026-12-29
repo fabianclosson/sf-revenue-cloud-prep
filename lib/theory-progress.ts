@@ -118,21 +118,9 @@ export function resumeTarget(
   progress: TheoryProgress,
   slugs: string[],
 ): { slug: string; slide: number } | null {
-  if (progress.lastLesson && slugs.includes(progress.lastLesson)) {
-    const state = lessonState(progress, progress.lastLesson);
-    if (!state.completed || state.slide > 1) {
-      return { slug: progress.lastLesson, slide: Math.max(1, state.slide) };
-    }
-  }
-  const unfinished = slugs.find((slug) => {
-    const state = progress.lessons[slug];
-    return state && !state.completed;
-  });
-  if (unfinished) {
-    return { slug: unfinished, slide: Math.max(1, lessonState(progress, unfinished).slide) };
-  }
   const started = slugs.some((slug) => progress.lessons[slug]);
   if (!started) return null;
-  const next = slugs.find((slug) => !progress.lessons[slug]?.completed);
-  return next ? { slug: next, slide: 1 } : null;
+  const slug = slugs.find((item) => !progress.lessons[item]?.completed);
+  if (!slug) return null;
+  return { slug, slide: Math.max(1, lessonState(progress, slug).slide) };
 }
