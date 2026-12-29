@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "Salesforce",
-    "Agentforce Revenue Management",
+    "Salesforce Certified Revenue Management Consultant",
     "Revenue Cloud Consultant",
     "Rev-Con-201",
     "mock exam",

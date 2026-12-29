@@ -6,7 +6,7 @@ import { extractToc, loadTheoryMarkdown } from "@/lib/theory";
 export const metadata: Metadata = {
   title: "Study guide",
   description:
-    "Complete English study guide for the Salesforce Certified Agentforce Revenue Management Consultant exam, covering all seven Summer '25 domains and legacy CPQ traps.",
+    "Complete English study guide for the Salesforce Certified Revenue Management Consultant exam, covering all seven Summer '25 domains and legacy CPQ traps.",
 };
 
 export default function TheoryPage() {

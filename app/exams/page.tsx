@@ -6,7 +6,7 @@ import { getExamSummaries } from "@/lib/exams";
 export const metadata: Metadata = {
   title: "Mock exams",
   description:
-    "Four original 60-question mock exams for Rev-Con-201, with timed exam mode, practice mode, scoring, and review.",
+    "Four original 60-question mock exams for the Salesforce Certified Revenue Management Consultant exam (Rev-Con-201), with timed exam mode, practice mode, scoring, and review.",
 };
 
 export default function ExamsPage() {
@@ -27,7 +27,7 @@ export default function ExamsPage() {
           <Link
             key={exam.id}
             href={`/exams/${exam.id}`}
-            className="rounded-3xl border border-line bg-elevated p-6 hover:border-accent"
+            className="rounded-3xl border border-line bg-elevated p-6 hover:border-primary"
           >
             <p className="text-sm text-ink-muted">Rev-Con-201</p>
             <h2 className="mt-1 font-serif text-3xl">Exam {exam.id}</h2>

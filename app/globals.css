@@ -3,43 +3,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f4f0e8;
-  --bg-elevated: #fffdf8;
-  --bg-muted: #ebe4d6;
-  --ink: #1b2430;
-  --ink-muted: #5b6570;
-  --line: #d9d0c1;
-  --accent: #0f6e6b;
-  --accent-strong: #0b5553;
-  --accent-soft: #d7efed;
-  --copper: #b4532a;
-  --copper-soft: #f6e4d8;
-  --pass: #1f7a4d;
+  --bg: #f6f4fb;
+  --bg-elevated: #ffffff;
+  --bg-muted: #ece8f6;
+  --ink: #1a1233;
+  --ink-muted: #5b5470;
+  --line: #d8d0ea;
+  --primary: #280f8f;
+  --primary-strong: #1d0b6b;
+  --primary-soft: #ece8f8;
+  --on-primary: #ffffff;
+  --accent: #f9c002;
+  --accent-strong: #c49200;
+  --accent-soft: #fff4c2;
+  --accent-ink: #1a1233;
+  --cloud: #0d9dda;
+  --cloud-soft: #e5f6fc;
+  --copper: #9a4b12;
+  --copper-soft: #f8ead8;
+  --pass: #7a5b00;
   --fail: #b42318;
   --trap: #8a5a12;
   --trap-bg: #f8edd4;
   --trap-line: #e2c48a;
-  --shadow: 0 18px 40px rgba(27, 36, 48, 0.08);
+  --shadow: 0 18px 40px rgba(40, 15, 143, 0.1);
 }
 
 .dark {
-  --bg: #10151c;
-  --bg-elevated: #18202a;
-  --bg-muted: #222c38;
-  --ink: #e8eef4;
-  --ink-muted: #a8b3bf;
-  --line: #314050;
-  --accent: #3dbeb8;
-  --accent-strong: #7ad4cf;
-  --accent-soft: #1b3334;
-  --copper: #e08a5c;
-  --copper-soft: #3a2a22;
-  --pass: #4ade80;
+  --bg: #120c24;
+  --bg-elevated: #1c1433;
+  --bg-muted: #2a2144;
+  --ink: #f4f0ff;
+  --ink-muted: #c2b8d9;
+  --line: #3d335c;
+  --primary: #b7a8f0;
+  --primary-strong: #d4caf8;
+  --primary-soft: #2a2148;
+  --on-primary: #120c24;
+  --accent: #f9c002;
+  --accent-strong: #ffd24a;
+  --accent-soft: #3a3010;
+  --accent-ink: #1a1233;
+  --cloud: #4db8e8;
+  --cloud-soft: #163244;
+  --copper: #e0a15c;
+  --copper-soft: #3a2a1c;
+  --pass: #f9c002;
   --fail: #f87171;
   --trap: #f0c36a;
   --trap-bg: #332816;
   --trap-line: #6b5428;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
 }
 
 @theme inline {
@@ -49,9 +63,16 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-cloud: var(--cloud);
+  --color-cloud-soft: var(--cloud-soft);
   --color-copper: var(--copper);
   --color-copper-soft: var(--copper-soft);
   --color-pass: var(--pass);
@@ -137,7 +158,7 @@ body {
 }
 
 .prose-study a {
-  color: var(--accent-strong);
+  color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -183,7 +204,7 @@ body {
   top: -3rem;
   z-index: 50;
   background: var(--accent);
-  color: white;
+  color: var(--accent-ink);
   padding: 0.5rem 0.8rem;
   border-radius: 0.5rem;
 }

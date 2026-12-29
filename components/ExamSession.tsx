@@ -232,7 +232,7 @@ export function ExamSession({
           </div>
         ) : (
           <>
-            <p className="mt-5 text-sm font-medium text-accent-strong">{question.domain}</p>
+            <p className="mt-5 text-sm font-medium text-primary">{question.domain}</p>
             <p className="mt-2 text-lg leading-8">{question.stem}</p>
             {question.multi > 1 ? (
               <p className="mt-3 text-sm font-semibold text-copper">
@@ -255,7 +255,7 @@ export function ExamSession({
                           ? "border-fail bg-copper-soft"
                           : checked
                             ? "border-accent bg-accent-soft"
-                            : "border-line hover:border-accent"
+                            : "border-line hover:border-primary"
                     }`}
                   >
                     <input
@@ -325,7 +325,7 @@ export function ExamSession({
           {attempt.mode === "practice" && !revealed ? (
             <button
               type="button"
-              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink disabled:opacity-40"
               disabled={selected.length !== question.multi}
               onClick={() =>
                 updateAttempt((current) => ({
@@ -375,11 +375,11 @@ export function ExamSession({
                 }
                 className={`h-9 rounded-lg text-sm ${
                   index === attempt.currentIndex
-                    ? "bg-accent text-white"
+                    ? "bg-primary text-on-primary"
                     : flagged
                       ? "bg-copper-soft text-copper"
                       : answered
-                        ? "bg-accent-soft text-accent-strong"
+                        ? "bg-accent-soft text-ink"
                         : "bg-muted text-ink-muted"
                 }`}
                 aria-label={`Go to question ${index + 1}${flagged ? ", flagged" : ""}`}
@@ -390,8 +390,8 @@ export function ExamSession({
           })}
         </div>
         <p className="mt-4 text-xs leading-5 text-ink-muted">
-          Answered questions are teal. Flagged questions are copper. Unanswered
-          questions stay muted.
+          Answered questions use the yellow highlight. Flagged questions are
+          copper. Unanswered questions stay muted.
         </p>
       </aside>
 
@@ -413,7 +413,7 @@ export function ExamSession({
               </button>
               <button
                 type="button"
-                className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white"
+                className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"
                 onClick={() => setAttempt((current) => (current ? submitAttempt(current) : current))}
               >
                 Submit now
@@ -438,7 +438,7 @@ function StartPanel({
   const saved = typeof window !== "undefined" ? loadAttempt(examId) : null;
   return (
     <section className="rounded-3xl border border-line bg-elevated p-6 sm:p-8">
-      <p className="text-sm text-ink-muted">Rev-Con-201 mock exam</p>
+      <p className="text-sm text-ink-muted">Salesforce Certified Revenue Management Consultant</p>
       <h1 className="mt-1 font-serif text-4xl">Exam {examId}</h1>
       <p className="mt-3 max-w-2xl text-ink-muted">
         {questionCount} original questions. Exam mode uses a pausable 105-minute
@@ -453,7 +453,7 @@ function StartPanel({
       <div className="mt-6 flex flex-wrap gap-3">
         <button
           type="button"
-          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
           onClick={() => onStart("exam")}
         >
           Start exam mode
@@ -518,7 +518,7 @@ function ResultsPanel({
       <div className="mt-8 flex flex-wrap gap-3">
         <button
           type="button"
-          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
           onClick={onReview}
         >
           Review answers
@@ -570,7 +570,7 @@ function ReviewPanel({
             type="button"
             onClick={() => onFilter(value)}
             className={`rounded-full px-4 py-1.5 text-sm ${
-              filter === value ? "bg-accent text-white" : "border border-line"
+              filter === value ? "bg-accent text-accent-ink" : "border border-line"
             }`}
           >
             {value === "all" ? "All questions" : value === "wrong" ? "Wrong only" : "Flagged only"}

@@ -42,7 +42,7 @@ export function ExamHistory() {
               <span className={entry.passed ? "font-semibold text-pass" : "font-semibold text-fail"}>
                 {formatPercent(entry.percent)} · {entry.passed ? "Pass" : "Fail"}
               </span>
-              <Link href={`/exams/${entry.examId}`} className="text-sm font-semibold text-accent-strong">
+              <Link href={`/exams/${entry.examId}`} className="text-sm font-semibold text-primary">
                 Open
               </Link>
             </div>

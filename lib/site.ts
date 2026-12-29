@@ -1,14 +1,14 @@
 export const SITE_NAME = "Rev-Con-201 Prep";
 export const SITE_TITLE =
-  "Agentforce Revenue Management Consultant Exam Prep (Rev-Con-201)";
+  "Salesforce Certified Revenue Management Consultant Exam Prep (Rev-Con-201)";
 export const SITE_DESCRIPTION =
-  "Unofficial study guide and four original 60-question mock exams for the Salesforce Certified Agentforce Revenue Management Consultant exam (formerly Revenue Cloud Consultant, Rev-Con-201, Summer '25).";
+  "Unofficial study guide and four original 60-question mock exams for the Salesforce Certified Revenue Management Consultant exam (formerly Revenue Cloud Consultant, Rev-Con-201, Summer '25).";
 
 export const DISCLAIMER =
-  "This is an unofficial study resource. It is not affiliated with, endorsed by, or sponsored by Salesforce. All practice questions are original and are not taken from the real exam. Salesforce, Agentforce, Revenue Cloud, Trailhead, and related marks are trademarks of Salesforce, Inc.";
+  "This is an unofficial study resource. It is not affiliated with, endorsed by, or sponsored by Salesforce. All practice questions are original and are not taken from the real exam. The certification badge is a Salesforce trademark. Salesforce, Revenue Cloud, Trailhead, and related marks are trademarks of Salesforce, Inc.";
 
 export const EXAM_FACTS = {
-  title: "Salesforce Certified Agentforce Revenue Management Consultant",
+  title: "Salesforce Certified Revenue Management Consultant",
   formerTitle: "Revenue Cloud Consultant",
   code: "Rev-Con-201",
   release: "Summer '25",
