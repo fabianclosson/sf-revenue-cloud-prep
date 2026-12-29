@@ -294,6 +294,37 @@ body {
   word-break: break-word;
 }
 
+.prose-study .tip-guide {
+  border-color: color-mix(in srgb, var(--cloud) 40%, var(--line));
+  background: var(--cloud-soft);
+}
+
+.prose-study .tip-guide h3 {
+  color: var(--cloud);
+}
+
+.prose-study .callout-newer {
+  margin: 1.25rem 0 1.5rem;
+  border-radius: 1rem;
+  padding: 0.35rem 1rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.prose-study .callout-newer h3 {
+  margin-top: 0.7rem;
+  color: var(--accent-ink);
+}
+
+.dark .prose-study .callout-newer h3 {
+  color: var(--accent);
+}
+
+.prose-study .callout-newer ul {
+  margin-bottom: 0.2rem;
+}
+
 .prose-study th,
 .prose-study td {
   border: 1px solid var(--line);

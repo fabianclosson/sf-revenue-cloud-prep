@@ -19,6 +19,7 @@ const COMMUNITY_GROUPS: Record<string, string> = {
   "Hands-on practice": "tip-practice",
   Traps: "tip-traps",
   Sources: "tip-sources",
+  "Exam guide: what changed since launch": "tip-guide",
 };
 
 function headingText(node: HastNode): string {
@@ -32,6 +33,9 @@ function sectionKind(title: string): { className: string[]; tagName: "aside" | "
   }
   if (title === "Key decisions") {
     return { tagName: "aside", className: ["callout-decisions"] };
+  }
+  if (title === "Newer than Summer '25") {
+    return { tagName: "aside", className: ["callout-newer"] };
   }
   const tipClass = COMMUNITY_GROUPS[title];
   if (tipClass) {
