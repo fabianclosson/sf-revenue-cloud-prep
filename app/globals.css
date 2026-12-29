@@ -153,6 +153,14 @@ body {
   padding-left: 1.3rem;
 }
 
+.prose-study ul {
+  list-style: disc;
+}
+
+.prose-study ol {
+  list-style: decimal;
+}
+
 .prose-study li + li {
   margin-top: 0.35rem;
 }
@@ -161,6 +169,7 @@ body {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 
 .prose-study code {
@@ -173,6 +182,7 @@ body {
 
 .prose-study table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   font-size: 0.92rem;
   display: block;
@@ -218,6 +228,70 @@ body {
 .prose-study .callout-traps table,
 .prose-study .callout-decisions table {
   margin-bottom: 0.2rem;
+}
+
+.prose-study .tip-group {
+  margin: 1rem 0 1.15rem;
+  border-radius: 1rem;
+  padding: 0.2rem 1rem 0.85rem;
+  border: 1px solid var(--line);
+}
+
+.prose-study .tip-group h3 {
+  margin-top: 0.75rem;
+}
+
+.prose-study .tip-group ul,
+.prose-study .tip-group ol {
+  margin-bottom: 0.2rem;
+}
+
+.prose-study .tip-topics {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+  background: var(--primary-soft);
+}
+
+.prose-study .tip-topics h3 {
+  color: var(--primary);
+}
+
+.prose-study .tip-surprises,
+.prose-study .tip-traps {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--accent-soft);
+}
+
+.prose-study .tip-surprises h3,
+.prose-study .tip-traps h3 {
+  color: var(--accent-ink);
+}
+
+.dark .prose-study .tip-surprises h3,
+.dark .prose-study .tip-traps h3 {
+  color: var(--accent);
+}
+
+.prose-study .tip-time,
+.prose-study .tip-practice {
+  border-color: color-mix(in srgb, var(--cloud) 40%, var(--line));
+  background: var(--cloud-soft);
+}
+
+.prose-study .tip-time h3,
+.prose-study .tip-practice h3 {
+  color: var(--cloud);
+}
+
+.prose-study .tip-resources {
+  background: var(--bg-muted);
+}
+
+.prose-study .tip-sources {
+  background: var(--bg-elevated);
+}
+
+.prose-study .tip-sources a {
+  word-break: break-word;
 }
 
 .prose-study th,

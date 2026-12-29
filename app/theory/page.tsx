@@ -16,7 +16,7 @@ export default function TheoryPage() {
   return (
     <main className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[260px_minmax(0,1fr)]">
       <TheoryToc items={toc} />
-      <div className="rounded-3xl border border-line bg-elevated px-5 py-6 sm:px-8">
+      <div className="min-w-0 rounded-3xl border border-line bg-elevated px-5 py-6 sm:px-8">
         <TheoryArticle markdown={markdown} />
       </div>
     </main>

@@ -1726,18 +1726,18 @@
     "id": "E2-Q41",
     "exam": 2,
     "domain": "Contracts and Orders",
-    "stem": "A customer wants to automatically generate a Contract record from an accepted Quote, merge the Quote's line items and Legal's approved clauses into a DOCX file, and route it for DocuSign signature. Which combination of native features supports this?",
+    "stem": "A contract in Salesforce Contracts is in Negotiating status after internal approval. Legal wants the latest contract document sent to the customer for DocuSign signature. Which action moves the contract forward?",
     "options": [
-      "Salesforce Contracts + OmniStudio Document Generation (Word template + Data Mappers) + native e-signature integration.",
-      "Standard Quote PDF + Workflow Outbound Messages.",
-      "Dynamic Revenue Orchestrator Callout Step + Billing Policy.",
-      "Product Discovery API + Decision Matrix."
+      "Send for Signature, which sends the latest contract document version to DocuSign and moves the contract from Negotiating to Awaiting Signature.",
+      "Submit for Approval, which moves the contract from Negotiating directly to Activated.",
+      "Edit the Contract Status field to Activated from the status dropdown.",
+      "Activate Contract, which is available from Draft and skips signature."
     ],
     "correct": [
       0
     ],
     "multi": 1,
-    "explanation": "Salesforce Contracts combined with OmniStudio Document Generation and e-signature integrations provides end-to-end automated contract creation, clause/line-item merging, and electronic signature."
+    "explanation": "In Salesforce Contracts the lifecycle is driven by actions, not by editing Status. Send for Signature sends the latest document version to DocuSign; the default path continues from Negotiating to Awaiting Signature, then Signed, then Activated through Activate Contract. Submit for Approval is the Draft action that starts internal approval. Users do not move the contract by picking a status."
   },
   {
     "id": "E2-Q42",
@@ -3220,19 +3220,18 @@
     "id": "E4-Q08",
     "exam": 4,
     "domain": "Platform Concepts",
-    "stem": "Which two OmniStudio components are commonly paired with Salesforce Contracts to automate generating formatted customer-ready Quote and Contract documents? (Choose 2 answers.)",
+    "stem": "An external storefront must let a buyer change options inside a bundle, see configuration-rule violations, and get the bundle price, without using the Salesforce configurator UI. Which Revenue Cloud business API is designed for this?",
     "options": [
-      "OmniStudio Data Mappers (to extract and transform Quote/Contract/Clause records)",
-      "OmniStudio OmniScripts / Document Generation templates (DOCX/PPTX)",
-      "OmniStudio FlexCards as a replacement for Decision Tables",
-      "OmniStudio replacing Order Activation"
+      "Product Configurator business APIs, which retrieve and update a configuration, run configuration rules, and return violations and bundle pricing.",
+      "Metadata API, which deploys configurator settings between orgs.",
+      "Bulk API 2.0, which loads catalog records.",
+      "Order to Billing Schedule API, which creates billing schedules when an order is activated."
     ],
     "correct": [
-      0,
-      1
+      0
     ],
-    "multi": 2,
-    "explanation": "OmniStudio Data Mappers and OmniScripts/Document Generation templates drive dynamic DOCX/PDF generation for Quotes and Contracts."
+    "multi": 1,
+    "explanation": "The Product Configurator business APIs retrieve and update a product configuration from any front end, execute configuration rules, notify of violations, and return pricing for the configured bundle. They are stateless unless the configuration instance is saved and reloaded. Metadata API and Bulk API do not run configuration, and the Order to Billing Schedule API runs at order activation."
   },
   {
     "id": "E4-Q09",

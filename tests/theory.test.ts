@@ -8,6 +8,9 @@ describe("theory content", () => {
   it("includes the admin guide structure, seven domains, and cheat sheet", () => {
     for (const heading of [
       "## How to use this guide",
+      "## Community exam tips",
+      "### Topics heavily tested",
+      "### Sources",
       "## Coverage checklist (official exam guide → section)",
       "## Domain 1:",
       "## Domain 2:",

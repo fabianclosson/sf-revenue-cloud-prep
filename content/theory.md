@@ -17,6 +17,68 @@
 
 ---
 
+## Community exam tips
+
+Paraphrased from public community posts, practitioner blogs and one candidate video. No exam questions are reproduced. "Sources" counts are independent authors or posts that make the same point. Bracketed numbers refer to the source list at the end of this section.
+
+### Topics heavily tested
+- **CML and Revenue Cloud APIs showed up as specific questions.** One candidate who passed said the exam was harder than expected and called out CML and APIs [6]. An experienced Revenue Cloud trainer who failed the first attempt named API-level understanding as a weak spot [5]. A partner architect who sat the exam says API questions test the *role* of each API, not payloads or field names [1]. (APIs: 3 sources. CML: 2 sources.)
+- **Contract management was a gray area** even for someone with about a year of hands-on Revenue Cloud work and a decade of CPQ and Billing consulting [5]. Study the contract lifecycle, not only clause libraries and document generation. See Domain 5.
+- **Questions span the whole lifecycle:** quoting, ordering, asset management, contracts (CLM), DRO and invoicing [6]. Do not skip Invoice Management just because it is 7%; a short review can secure straightforward questions about when billing starts and how it connects to orders [1].
+- **Default flows and settings locations.** Scenarios that ask what happens automatically often point to an out-of-the-box flow. Wrong answers are often a real feature placed in the wrong setup area, so know whether a control lives in Revenue Settings, Product Discovery settings or Pricing settings [1].
+
+### Surprises
+- **Harder than expected**, including for people who already work in the product [5][6][7]. One candidate failed on launch day despite deep hands-on experience [5].
+- **The exam tests applied understanding ("muscle memory"), not short-term memorization** [5].
+- **Answer-choice format is not confirmed by the community.** One candidate said questions have only three choices [5]. A Reddit thread asked whether every question has three choices or four with some "select all that apply", and no reply was retrieved [8]. The official guide says multiple-choice and does not state the number of options. The mock exams here use four options and include "Choose 2" / "Choose 3" items, which matches the multiple-correct format described by a practice-exam vendor [9].
+
+### Time management
+- Official timing is 105 minutes for 60 scored questions plus up to 5 unscored ones, about 1.5 minutes per question. No community source described running out of time.
+- **Budget time before the exam starts.** One candidate waited about 45 minutes for the online proctor, and a popup offered to reschedule [5].
+- **Prepare the machine.** Close background apps and notifications, and turn off OS features that can cover the proctor window (a Mac reactions feature interrupted that candidate near the end) [5].
+- Retake waits get longer after more than one failure, so treat the first attempt as the one that counts [5].
+
+### Resources, ranked by how often the community points to them
+1. **Official exam guide and the "Prepare for Your Salesforce Revenue Management Consultant" trail**, plus the hands-on Trailhead modules (catalog, pricing, configurator, assets, orchestration, billing) [2][10][11].
+2. **A hands-on Revenue Cloud org**, used alongside the modules rather than after them [2][3][4][5].
+3. **Revenue Management Developer Guide**, especially business API roles and the deployment sequence for configuration data [2].
+4. **Practitioner write-ups from people who sat the exam**, such as Lane Four's seven observations [1][2].
+5. **Timed practice exams in the official format** (scenario-based, some multiple-correct), used to find weak domains [9][12].
+- Avoid dumps. They test recall of leaked items, not the applied understanding the exam is built around [5].
+- Search every product name: Revenue Lifecycle Management (RLM), Revenue Cloud Advanced (RCA), Agentforce Revenue Management (ARM) and Revenue Cloud [2].
+
+### Hands-on practice
+- **Get an org early.** Options: the free Revenue Cloud Developer Org from the Trailhead "Get Started with Revenue Cloud" page; a scratch org whose definition enables `CoreCpq`; a company sandbox; a partner demo org; the org linked from each Trailhead hands-on module [2][3].
+- **Developer Edition orgs unused for 45 days are deleted.** Log in at least monthly and keep notes or source of the practice build [3].
+- Trailhead modules use special Developer Edition orgs. Use the org each module links to; an org set up for one badge may not work for another [2].
+- **Practice in layers:** catalog, then pricing (context definitions, pricing procedures, decision tables), then the configurator and CML, then quotes, orders, assets and billing [2].
+- **CML needs clicking, not only reading.** It is the steepest new skill for CPQ people, and functional consultants still need to know what it does and where it fits [4].
+- Also learn how configuration is deployed between orgs, because much of Revenue Cloud is configuration data that moves in a set order [2].
+
+### Traps
+- **Treating Revenue Cloud as CPQ with a new name.** Commercial ideas (bundles, discounts, approvals, quote-to-cash) transfer; architecture, defaults and rule engines do not. Ask whether a behavior comes from a legacy CPQ pattern or from the core design [1][2][4].
+- **Porting CPQ rules as-is.** CPQ patterns copied directly tend to produce weak designs, and enabling the Constraint Rules Engine changes which configuration rules run [4]. See Domain 4.
+- **Choosing a plausible feature in the wrong setup page** [1].
+- **Ignoring who the user is.** The same solution can fit a sales rep and not an operations, finance or admin user [1].
+- **Answering as a configurator instead of a consultant.** Scenarios also test discovery, phased rollout, risk and designing for scale [1].
+- **Older articles quote a 62% pass mark.** The current official guide says 63%.
+
+### Sources
+1. Lane Four, "7 Things to Know If You're Preparing for the Salesforce Revenue Management Consultant Certification" (28 Jan 2026): https://lanefour.com/revenue-ops/7-things-to-know-if-youre-preparing-for-the-salesforce-revenue-cloud-consultant-certification/
+2. Prodly, "How to Learn Revenue Cloud: A Resource List (2026)": https://www.prodly.co/blog/how-to-learn-revenue-cloud-a-resource-list-2026/
+3. The Cloud Update (Jean-Michel Tremblay), "How to Get a Revenue Cloud Org to Practice In": https://thecloudupdate.co/revenue-cloud-practice-org/
+4. Veloce, "CPQ to Revenue Cloud career transition": https://www.veloceapps.com/insights/cpq-to-revenue-cloud-career-transition
+5. Anand Ramakrishna / Go2Mentor, "Key Lessons from My RCA Certification Experience" (YouTube transcript): https://www.youtube.com/watch?v=FCUfkBpa2fg
+6. Jean-Michel Tremblay, LinkedIn post on completing the Revenue Cloud Consultant certification (snippet): https://www.linkedin.com/posts/jmmtremblay_just-completed-the-new-revenue-cloud-consultant-activity-7378956428914606081-MjSW
+7. Felipe Echanique Torres, LinkedIn post on earning the certification (snippet): https://www.linkedin.com/posts/fechanique_salesforce-revenuecloud-certified-activity-7379137304227028992-lZ3O
+8. Reddit r/salesforce, "Revenue Cloud Certification Exam Format?": https://www.reddit.com/r/salesforce/comments/1r79av1/revenue_cloud_certification_exam_format
+9. K2 University, Revenue Management Consultant practice exams: https://k2university.com/salesforce/training/revenue-cloud-consultant-certification-practice-exams/
+10. Trailblazer Community, "Revenue Cloud Training": https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000mlibJ0AQ
+11. Irfan Pathan, "Get Ready for the Salesforce Certified Revenue Cloud Consultant Exam!" (LinkedIn article): https://www.linkedin.com/pulse/get-ready-salesforce-certified-revenue-cloud-exam-irfan-pathan-8hcmf
+12. Network Bulls, "How to Prepare for Salesforce Revenue Cloud Consultant Exam?": https://www.networkbulls.com/ask/how-to-prepare-for-salesforce-revenue-cloud-consultant-exam
+
+---
+
 ## Coverage checklist (official exam guide → section)
 
 | # | Domain (weight) | Official objective | Where covered | Depth after this revision |
@@ -88,7 +150,20 @@ A button that "does nothing" while permissions are fine → check the flow confi
 
 **Omnistudio.** OmniScripts, Data Mappers, Integration Procedures; used by Document Generation and guided product selection.
 
-**APIs (API-first).** Place Sales Transaction API (create/update a quote or order with lines, attributes, groups in one call, with pricing), Product Discovery APIs, Pricing APIs, Asset lifecycle invocable actions (amend, renew, cancel). Prefer transaction-level calls over per-line loops so bundle, volume and derived pricing see the whole transaction.
+**APIs (API-first).** Community reports say exam questions ask which API does the job, not request payloads. Know the role of each business API:
+
+| Component | Business API role (Revenue Management Developer Guide) |
+|---|---|
+| Product Catalog Management | Serve catalog definitions to users or applications |
+| Product Discovery | Composite APIs that search products and discover catalogs, categories and products, applying qualification |
+| Salesforce Pricing | Unified pricing across product lines; invocable actions call the pricing Connect API with pricing, context and price-waterfall details |
+| Product Configurator | Retrieve and update a product configuration, run configuration rules, return violations and bundle pricing; usable from any front end. Configurator APIs are **stateless**: they do not recall earlier user actions unless state is saved and reloaded |
+| Transaction Management | **Place, clone, or supplement** a sales transaction; initiate amendment, renewal or cancellation of assets. Invocable actions create and activate an order from a quote, and start amend / renew / cancel |
+| Usage Management | Details of a usage-based product on an asset, order product or quote line |
+| Rate Management | Rate plan details and the persisted rating waterfall |
+| Billing | Credit application, billing schedules and invoices; invocable actions and built-in Apex classes expose the same capabilities |
+
+Place Sales Transaction API creates or updates a quote or order with lines, attributes and groups in one call, with pricing. Prefer transaction-level calls over per-line loops so bundle, volume and derived pricing see the whole transaction.
 
 **Core data model map**
 
@@ -146,6 +221,8 @@ Project phases, RACI, SOW, sandbox strategy, UAT, change control, adoption basic
 7. Salesforce Pricing Setup: default pricing procedure, pricing recipes, **Sync Pricing Data**.
 8. **Billing Settings:** enable Billing (no package to install) and the setting that creates billing schedules from a flow when an order is activated; set default billing rules.
 9. Procedure Plan Definitions only if needed (Revenue Settings → Procedure Plan Orchestration for Pricing).
+
+**Where discovery settings live.** Product Discovery has its own settings (`ProductDiscoverySettings`), separate from Revenue Settings and Salesforce Pricing Setup. They control guided product selection, the flow used to browse and add products (the standard **Discover Products** flow unless a custom flow is named), the default catalog, the browse context definition, and whether **pricing** and **qualification** are enabled for discovery, including which pricing procedure and qualification procedure discovery uses. If Browse Catalog shows no prices, or shows products that qualification should hide, check Product Discovery settings before changing the pricing procedure itself.
 
 Billing in Revenue Cloud is built in (license + permission sets + setting). Legacy Salesforce Billing is a managed package; do not install it.
 
@@ -308,6 +385,12 @@ Standard `Contract`, `Order`, `OrderItem`, activation, contract statuses.
 - **Document Generation** uses Omnistudio; client-side and server-side generation exist.
 - Obligation management tracks contractual obligations.
 - `ContractItemPrice` holds contract pricing; `AssetContractRelationship` links assets to contracts.
+- **Contract lifecycle is a state model on Contract Status.** Users do not pick a status from a dropdown; they click an action, and an action appears only when that move is allowed from the current state.
+- Standard Contract Status values are Draft, In Approval Process and Activated. With the Contract Management license, Salesforce adds Rejected, Negotiating, Awaiting Signature, Signature Declined, Signed, Canceled, and the expired and terminated statuses.
+- Default lifecycle, main path: **Draft → In Approval Process → Negotiating → Awaiting Signature → Signed → Activated**. Side states: Rejected, Signature Declined, Canceled, Contract Expired, Contract Terminated.
+- Predefined actions include Submit for Approval, Cancel Contract, Re-draft Contract, Send for Signature (latest document to DocuSign), Revoke Signature (back to Negotiating), Update Envelope Status, Activate Contract, and Terminate Contract (whole contract or selected lines).
+- A **contract type** can have its own object state definition, mapped through the contract record type. **Contract Type Config** holds per-type behavior such as whether internal or external review is required, the status that activates obligations, document file naming, and DocuSign expiry and reminders.
+- **Contracts AI** extracts contract details and clauses from a PDF. Prerequisites include a contract extraction template and an **active context definition**; extracted values follow the attributes in that context definition and appear only if the fields are on the contract layout.
 
 **Orders**
 - Orders come from quotes via the Create Orders from Quotes flow, or via Place Sales Transaction API.
@@ -327,6 +410,8 @@ Standard `Contract`, `Order`, `OrderItem`, activation, contract statuses.
 - Legacy CPQ had no native decomposition/orchestration; DRO vocabulary is new.
 - Decomposition answers "what work"; orchestration answers "who and when".
 - Draft orders are not fulfilled, assetized or billed.
+- A contract does not jump from Draft to Activated by editing Status. The lifecycle moves through actions (approval, negotiation, signature, then Activate Contract).
+- Contracts AI extraction fails its prerequisites if no extraction template exists or the context definition is not active.
 
 ### Key decisions
 | Requirement | Choose |
