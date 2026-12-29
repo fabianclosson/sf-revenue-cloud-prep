@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ContinueTheory } from "@/components/ContinueTheory";
 import { Disclaimer } from "@/components/Disclaimer";
 import { DomainBars } from "@/components/DomainBars";
 import { getExamSummaries } from "@/lib/exams";
@@ -42,8 +43,9 @@ export default function HomePage() {
               href="/theory"
               className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-strong"
             >
-              Read the study guide
+              Study the lessons
             </Link>
+            <ContinueTheory />
             <Link
               href="/exams"
               className="rounded-full border border-line bg-elevated px-5 py-2.5 text-sm font-semibold hover:border-primary"
@@ -84,7 +86,7 @@ export default function HomePage() {
             </p>
             <h2 className="mt-1 font-serif text-2xl">Top community tips</h2>
           </div>
-          <Link href="/theory#community-exam-tips" className="text-sm font-semibold text-primary">
+          <Link href="/theory/start/5" className="text-sm font-semibold text-primary">
             Read community exam tips
           </Link>
         </div>
@@ -119,9 +121,9 @@ export default function HomePage() {
           <h2 className="font-serif text-2xl">How to use this site</h2>
           <ol className="mt-4 space-y-4 text-ink-muted">
             <li>
-              <span className="font-semibold text-ink">1. Read the theory guide.</span>{" "}
-              Work through the seven domains, the data model, and the legacy CPQ
-              trap callouts.
+              <span className="font-semibold text-ink">1. Study the theory lessons.</span>{" "}
+              Move through short slides for each domain. Progress is saved in this
+              browser, and the full reference page stays available for printing.
             </li>
             <li>
               <span className="font-semibold text-ink">2. Take a timed mock exam.</span>{" "}

@@ -5,7 +5,7 @@ Unofficial study site for the **Salesforce Certified Revenue Management Consulta
 The site includes:
 
 - A landing page with exam facts and domain weights
-- The full English study guide for all seven domains
+- Bite-sized theory lessons for all seven domains, with saved progress and a full reference page
 - Four original 60-question mock exams with timed exam mode, practice mode, scoring, and review
 
 All questions are original study items. They are not taken from the real exam.
@@ -31,7 +31,8 @@ The production build is a static Next.js App Router app and deploys on Vercel wi
 Study material lives in `content/`:
 
 - `content/README.md` — exam facts, domain weights, and sources
-- `content/theory.md` — complete study guide
+- `content/theory.md` — complete study guide and print reference
+- `content/lessons/` — short lesson slides built from the same guide
 - `content/exams.json` — 240 original questions across 4 mock exams
 
 ## Disclaimer
