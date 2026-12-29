@@ -1,10 +1,10 @@
-# Agentforce Revenue Management Consultant (Rev-Con-201) — Study Content
+# Salesforce Certified Revenue Management Consultant (Rev-Con-201) — Study Content
 
-Structured English study material and practice exams for the **Salesforce Certified Agentforce Revenue Management Consultant** certification (formerly Revenue Cloud Consultant, exam code **Rev-Con-201**).
+Structured English study material and practice exams for the **Salesforce Certified Revenue Management Consultant** certification (formerly Revenue Cloud Consultant, exam code **Rev-Con-201**). The exam guide body refers to it as the "Agentforce Revenue Management Consultant Exam".
 
 ## Exam Facts (Official Summer '25 Exam Guide)
 
-- **Official Title:** Salesforce Certified Agentforce Revenue Management Consultant
+- **Official Title:** Salesforce Certified Revenue Management Consultant (formerly Revenue Cloud Consultant)
 - **Exam Code:** Rev-Con-201
 - **Release Alignment:** Summer '25
 - **Questions:** 60 scored multiple-choice / multiple-select questions (+ up to 5 unscored)
