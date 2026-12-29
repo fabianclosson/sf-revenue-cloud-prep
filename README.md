@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000/guides/revenue-cloud-certification](http://localhost:3000/guides/revenue-cloud-certification). The production guide is served at [https://www.transforma.ca/guides/revenue-cloud-certification](https://www.transforma.ca/guides/revenue-cloud-certification).
 
 ```bash
 npm test

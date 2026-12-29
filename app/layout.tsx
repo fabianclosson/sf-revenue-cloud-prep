@@ -3,7 +3,13 @@ import { Geist_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ThemeScript } from "@/components/ThemeScript";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, getSiteUrl } from "@/lib/site";
+import {
+  PUBLIC_SITE_URL_SLASH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  publicUrl,
+} from "@/lib/site";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -22,7 +28,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(PUBLIC_SITE_URL_SLASH),
+  alternates: {
+    canonical: publicUrl(),
+  },
   title: {
     default: SITE_TITLE,
     template: `%s · ${SITE_NAME}`,
@@ -40,14 +49,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: publicUrl(),
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [publicUrl("/opengraph-image")],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [publicUrl("/opengraph-image")],
   },
   robots: {
     index: true,

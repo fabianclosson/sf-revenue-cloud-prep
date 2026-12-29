@@ -8,6 +8,14 @@ export function Footer() {
           Unofficial Salesforce Certified Revenue Management Consultant study site
         </p>
         <Disclaimer compact />
+        <p className="text-xs text-ink-muted">
+          <a
+            href="https://www.transforma.ca"
+            className="underline-offset-2 hover:text-ink hover:underline"
+          >
+            by Transforma
+          </a>
+        </p>
       </div>
     </footer>
   );

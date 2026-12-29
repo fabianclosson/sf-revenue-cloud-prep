@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExamSession } from "@/components/ExamSession";
 import { EXAM_IDS, getExamQuestions, isExamId } from "@/lib/exams";
+import { publicUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return EXAM_IDS.map((examId) => ({ examId: String(examId) }));
@@ -18,6 +19,11 @@ export async function generateMetadata({
   return {
     title: `Mock Exam ${examId}`,
     description: `Original 60-question mock exam ${examId} for the Salesforce Certified Revenue Management Consultant exam (Rev-Con-201).`,
+    alternates: { canonical: publicUrl(`/exams/${examId}`) },
+    openGraph: {
+      url: publicUrl(`/exams/${examId}`),
+      images: [publicUrl("/opengraph-image")],
+    },
   };
 }
 

@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExamHistory } from "@/components/ExamHistory";
 import { getExamSummaries } from "@/lib/exams";
+import { publicUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mock exams",
   description:
     "Four original 60-question mock exams for the Salesforce Certified Revenue Management Consultant exam (Rev-Con-201), with timed exam mode, practice mode, scoring, and review.",
+  alternates: { canonical: publicUrl("/exams") },
+  openGraph: { url: publicUrl("/exams"), images: [publicUrl("/opengraph-image")] },
 };
 
 export default function ExamsPage() {

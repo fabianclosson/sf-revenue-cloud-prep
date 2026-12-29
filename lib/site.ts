@@ -1,3 +1,8 @@
+export const BASE_PATH = "/guides/revenue-cloud-certification";
+export const PUBLIC_ORIGIN = "https://www.transforma.ca";
+export const PUBLIC_SITE_URL = `${PUBLIC_ORIGIN}${BASE_PATH}`;
+export const PUBLIC_SITE_URL_SLASH = `${PUBLIC_SITE_URL}/`;
+
 export const SITE_NAME = "Rev-Con-201 Prep";
 export const SITE_TITLE =
   "Salesforce Certified Revenue Management Consultant Exam Prep (Rev-Con-201)";
@@ -22,11 +27,14 @@ export const EXAM_FACTS = {
 } as const;
 
 export function getSiteUrl(): string {
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
+  return PUBLIC_SITE_URL;
+}
+
+export function publicUrl(path = ""): string {
+  if (!path || path === "/") return PUBLIC_SITE_URL;
+  return `${PUBLIC_SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function withBasePath(path: string): string {
+  return `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
 }
