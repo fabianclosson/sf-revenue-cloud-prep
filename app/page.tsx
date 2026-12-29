@@ -70,6 +70,34 @@ export default function HomePage() {
         </aside>
       </section>
 
+      <section className="rounded-3xl border border-line bg-elevated p-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+              From public candidate reports
+            </p>
+            <h2 className="mt-1 font-serif text-2xl">Top community tips</h2>
+          </div>
+          <Link href="/theory#community-exam-tips" className="text-sm font-semibold text-primary">
+            Read community exam tips
+          </Link>
+        </div>
+        <ul className="mt-4 grid gap-3 md:grid-cols-2">
+          <li className="rounded-2xl bg-primary-soft px-4 py-3 text-sm leading-6">
+            CML and business APIs showed up as specific questions. Study the role of each API, not payloads.
+          </li>
+          <li className="rounded-2xl bg-accent-soft px-4 py-3 text-sm leading-6">
+            Contract management was a gray area. Study the contract lifecycle, not only clause libraries.
+          </li>
+          <li className="rounded-2xl bg-cloud-soft px-4 py-3 text-sm leading-6">
+            Questions span the whole lifecycle. Do not skip Invoice Management just because it is 7%.
+          </li>
+          <li className="rounded-2xl bg-muted px-4 py-3 text-sm leading-6">
+            Get a hands-on org early, and practice CML by clicking through it rather than only reading.
+          </li>
+        </ul>
+      </section>
+
       <section className="grid gap-8 lg:grid-cols-2">
         <div className="rounded-3xl border border-line bg-elevated p-6">
           <h2 className="font-serif text-2xl">Domain weights</h2>

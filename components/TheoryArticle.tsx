@@ -11,9 +11,33 @@ type HastNode = {
   children?: HastNode[];
 };
 
+const COMMUNITY_GROUPS: Record<string, string> = {
+  "Topics heavily tested": "tip-topics",
+  Surprises: "tip-surprises",
+  "Time management": "tip-time",
+  "Resources, ranked by how often the community points to them": "tip-resources",
+  "Hands-on practice": "tip-practice",
+  Traps: "tip-traps",
+  Sources: "tip-sources",
+};
+
 function headingText(node: HastNode): string {
   if (node.type === "text") return node.value ?? "";
   return (node.children ?? []).map(headingText).join("");
+}
+
+function sectionKind(title: string): { className: string[]; tagName: "aside" | "section" } | null {
+  if (title === "Exam traps") {
+    return { tagName: "aside", className: ["callout-traps"] };
+  }
+  if (title === "Key decisions") {
+    return { tagName: "aside", className: ["callout-decisions"] };
+  }
+  const tipClass = COMMUNITY_GROUPS[title];
+  if (tipClass) {
+    return { tagName: "section", className: ["tip-group", tipClass] };
+  }
+  return null;
 }
 
 function rehypeSectionCallouts() {
@@ -24,8 +48,7 @@ function rehypeSectionCallouts() {
     for (let index = 0; index < children.length; index += 1) {
       const node = children[index];
       const title = node.tagName === "h3" ? headingText(node).trim() : "";
-      const kind =
-        title === "Exam traps" ? "traps" : title === "Key decisions" ? "decisions" : null;
+      const kind = title ? sectionKind(title) : null;
 
       if (!kind) {
         next.push(node);
@@ -42,9 +65,9 @@ function rehypeSectionCallouts() {
 
       next.push({
         type: "element",
-        tagName: "aside",
+        tagName: kind.tagName,
         properties: {
-          className: [kind === "traps" ? "callout-traps" : "callout-decisions"],
+          className: kind.className,
         },
         children: group,
       });
@@ -55,6 +78,17 @@ function rehypeSectionCallouts() {
 }
 
 const components: Components = {
+  a({ href, children }) {
+    const external = Boolean(href && /^https?:\/\//.test(href));
+    return (
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {children}
+      </a>
+    );
+  },
   blockquote({ children }) {
     return (
       <aside className="rounded-2xl border border-line bg-muted/60 px-4 py-3">{children}</aside>
