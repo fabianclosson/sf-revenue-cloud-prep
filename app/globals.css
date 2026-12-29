@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f0e8;
+  --bg-elevated: #fffdf8;
+  --bg-muted: #ebe4d6;
+  --ink: #1b2430;
+  --ink-muted: #5b6570;
+  --line: #d9d0c1;
+  --accent: #0f6e6b;
+  --accent-strong: #0b5553;
+  --accent-soft: #d7efed;
+  --copper: #b4532a;
+  --copper-soft: #f6e4d8;
+  --pass: #1f7a4d;
+  --fail: #b42318;
+  --trap: #8a5a12;
+  --trap-bg: #f8edd4;
+  --trap-line: #e2c48a;
+  --shadow: 0 18px 40px rgba(27, 36, 48, 0.08);
+}
+
+.dark {
+  --bg: #10151c;
+  --bg-elevated: #18202a;
+  --bg-muted: #222c38;
+  --ink: #e8eef4;
+  --ink-muted: #a8b3bf;
+  --line: #314050;
+  --accent: #3dbeb8;
+  --accent-strong: #7ad4cf;
+  --accent-soft: #1b3334;
+  --copper: #e08a5c;
+  --copper-soft: #3a2a22;
+  --pass: #4ade80;
+  --fail: #f87171;
+  --trap: #f0c36a;
+  --trap-bg: #332816;
+  --trap-line: #6b5428;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-muted: var(--bg-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-copper: var(--copper);
+  --color-copper-soft: var(--copper-soft);
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
+  --color-trap: var(--trap);
+  --color-trap-bg: var(--trap-bg);
+  --color-trap-line: var(--trap-line);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.prose-study {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.prose-study h1,
+.prose-study h2,
+.prose-study h3,
+.prose-study h4 {
+  font-family: var(--font-source-serif), Georgia, serif;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6rem;
+}
+
+.prose-study h1 {
+  font-size: 2.15rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.prose-study h2 {
+  font-size: 1.65rem;
+  margin-top: 2.6rem;
+  margin-bottom: 0.85rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose-study h3 {
+  font-size: 1.25rem;
+  margin-top: 1.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-study h4 {
+  font-size: 1.05rem;
+  margin-top: 1.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.prose-study p,
+.prose-study ul,
+.prose-study ol,
+.prose-study table,
+.prose-study blockquote {
+  margin: 0.85rem 0;
+}
+
+.prose-study ul,
+.prose-study ol {
+  padding-left: 1.3rem;
+}
+
+.prose-study li + li {
+  margin-top: 0.35rem;
+}
+
+.prose-study a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-study code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--bg-muted);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.prose-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-study th,
+.prose-study td {
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-study th {
+  background: var(--bg-muted);
+  font-weight: 650;
+}
+
+.prose-study hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  background: var(--accent);
+  color: white;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
