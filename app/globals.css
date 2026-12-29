@@ -174,9 +174,50 @@ body {
 .prose-study table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   display: block;
   overflow-x: auto;
+}
+
+.prose-study .callout-traps,
+.prose-study .callout-decisions {
+  margin: 1.25rem 0 1.5rem;
+  border-radius: 1rem;
+  padding: 0.35rem 1rem 0.85rem;
+}
+
+.prose-study .callout-traps {
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--line));
+  background: var(--primary-soft);
+}
+
+.prose-study .callout-decisions {
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--accent-soft);
+}
+
+.prose-study .callout-traps h3,
+.prose-study .callout-decisions h3 {
+  margin-top: 0.7rem;
+}
+
+.prose-study .callout-traps h3 {
+  color: var(--primary);
+}
+
+.prose-study .callout-decisions h3 {
+  color: var(--accent-ink);
+}
+
+.dark .prose-study .callout-decisions h3 {
+  color: var(--accent);
+}
+
+.prose-study .callout-traps ul,
+.prose-study .callout-decisions ul,
+.prose-study .callout-traps table,
+.prose-study .callout-decisions table {
+  margin-bottom: 0.2rem;
 }
 
 .prose-study th,

@@ -591,7 +591,7 @@
     "stem": "Sales reps at Universal Containers frequently build Quotes with 400+ line items and complain that real-time recalculation after every single cell edit slows them down. What should the consultant recommend?",
     "options": [
       "Disable Pricing Procedures completely and let reps type Net Prices manually.",
-      "Turn off Instant Pricing (or use Asynchronous Pricing / on-demand Calculate) in the Transaction Line Editor so reps can batch edits and trigger pricing once.",
+      "Turn off Instant Pricing in the Transaction Line Editor so reps can batch edits and reprice on demand (Reprice All) instead of recalculating after every edit.",
       "Split every Quote into 10 separate Opportunities.",
       "Move QuoteLineItem records to a custom object without lookups."
     ],
@@ -599,7 +599,7 @@
       1
     ],
     "multi": 1,
-    "explanation": "For high-line-count quotes, disabling Instant Pricing (relying on manual Calculate / Asynchronous Pricing) avoids recalculating the entire quote on every keystroke while keeping full Pricing Procedure accuracy."
+    "explanation": "Instant Pricing recalculates prices as reps edit. Turning it off lets reps batch edits and reprice on demand (Reprice All), which avoids repricing a large quote after every change while keeping full Pricing Procedure accuracy. Disabling pricing procedures, splitting opportunities, or moving lines to a custom object breaks standard quoting."
   },
   {
     "id": "E1-Q36",
@@ -749,7 +749,7 @@
     "stem": "A customer calls to change their shipping address and add 20 extra seats while their initial Order is halfway through fulfillment in DRO (software tenant is already provisioned, hardware has not shipped yet). Which DRO capability handles this without restarting the already-completed tenant provisioning?",
     "options": [
       "Cancel the entire org and create a new Account.",
-      "In-Flight Order Changes (Supplemental Orders), which calculates the delta and updates/re-runs only the impacted fulfillment steps.",
+      "In-Flight Order Changes, which apply the change to the existing fulfillment plan and update only the impacted fulfillment steps.",
       "Billing Batch Scheduler",
       "Product Qualification Rules"
     ],
@@ -757,7 +757,7 @@
       1
     ],
     "multi": 1,
-    "explanation": "DRO's In-Flight Order Changes (Supplemental Orders) analyze what changed mid-fulfillment, leave unaffected completed steps intact, and modify/cancel/add only the impacted fulfillment steps."
+    "explanation": "DRO In-Flight Order Changes apply modifications to an order that is already being fulfilled, updating the fulfillment plan for the impacted steps instead of restarting completed work. Billing Batch Scheduler, Product Qualification Rules, and recreating the account do not modify fulfillment plans."
   },
   {
     "id": "E1-Q45",
@@ -851,7 +851,7 @@
     "domain": "Asset Management",
     "stem": "What must be true on an Asset record for it to participate in Revenue Cloud's automated Asset Lifecycle Management (Amend, Renew, Cancel)?",
     "options": [
-      "HasLifecycleManagement must be enabled (true) and the Asset must have valid lifecycle state/action records.",
+      "HasLifecycleManagement is true (system-populated for lifecycle-managed assets) and the Asset has valid lifecycle state/action records.",
       "The Asset's Status must be set to 'Obsolete'.",
       "The Asset must be linked to an Opportunity instead of an Account.",
       "LifecycleEndDate must always be populated, even for Evergreen products."
@@ -860,7 +860,7 @@
       0
     ],
     "multi": 1,
-    "explanation": "Lifecycle-managed Assets have HasLifecycleManagement = true along with proper AssetStatePeriod/AssetAction/AssetActionSource records. Evergreen and One-Time products specifically keep LifecycleEndDate = null."
+    "explanation": "Lifecycle-managed Assets have HasLifecycleManagement = true. This field is system populated and cannot be switched manually. They also need AssetStatePeriod, AssetAction, and AssetActionSource records. Evergreen and One-Time products keep LifecycleEndDate null."
   },
   {
     "id": "E1-Q51",
@@ -1069,7 +1069,7 @@
       1
     ],
     "multi": 2,
-    "explanation": "Pricing Procedures (SalesTransactionContext) and Product Discovery / Qualification (ProductDiscoveryContext), along with Product Configurator (ConfiguratorContext), all rely on Context Service definitions at runtime."
+    "explanation": "Pricing Procedures use SalesTransactionContext, and Product Discovery / Qualification use ProductDiscoveryContext, both Context Service definitions. Email-to-Case routing and Chatter feed tracking do not use Context Service."
   },
   {
     "id": "E2-Q03",
@@ -1985,7 +1985,7 @@
     "stem": "Which two fields on the Asset object give a quick snapshot of the Asset's present active state without having to aggregate AssetStatePeriod manually? (Choose 2 answers.)",
     "options": [
       "CurrentQuantity",
-      "CurrentMrr (and CurrentAmount)",
+      "CurrentMrr",
       "PricingTermUnit",
       "BillDayOfMonth"
     ],
@@ -1994,7 +1994,7 @@
       1
     ],
     "multi": 2,
-    "explanation": "Asset maintains rollup/snapshot fields including CurrentQuantity, CurrentMrr, and CurrentAmount reflecting the active AssetStatePeriod as of today."
+    "explanation": "Asset.CurrentQuantity and Asset.CurrentMrr are system-populated from the current AssetStatePeriod. CurrentAmount is reserved for future use, so it is not a current-state snapshot. PricingTermUnit belongs to selling models and BillDayOfMonth to billing schedules."
   },
   {
     "id": "E2-Q57",
@@ -2622,7 +2622,7 @@
     "domain": "Configure, Price, Quote",
     "stem": "During Quote testing, a rep notices that changing a product's Quantity from 10 to 100 in the Transaction Line Editor does not update the Volume Discount until the rep clicks 'Save' or 'Calculate'. Why?",
     "options": [
-      "Instant Pricing is disabled (or Asynchronous Pricing is configured), so pricing runs on explicit Calculate/Save rather than on every inline edit.",
+      "Instant Pricing is turned off, so prices are recalculated on demand (for example with Reprice All or Save) rather than after every inline edit.",
       "Volume Discounts only calculate after Order Activation.",
       "Transaction Line Editor does not support Quantity edits.",
       "PriceAdjustmentTier records are ignored for quantities over 50."
@@ -2631,7 +2631,7 @@
       0
     ],
     "multi": 1,
-    "explanation": "Revenue Cloud allows toggling Instant Pricing vs. on-demand/asynchronous pricing to balance responsiveness and performance on large quotes."
+    "explanation": "With Instant Pricing off, the Transaction Line Editor does not reprice after each edit; the rep reprices on demand. Volume discounts are calculated by the Pricing Procedure when pricing runs, not only at order activation, and quantity edits are supported."
   },
   {
     "id": "E3-Q34",
@@ -2808,10 +2808,10 @@
     "id": "E3-Q44",
     "exam": 3,
     "domain": "Contracts and Orders",
-    "stem": "A telecom customer cancels an In-Flight Order in DRO after the 'Reserve Phone Number' Callout step already succeeded, but before the 'Ship SIM Card' step started. How does DRO handle the already-completed reservation step?",
+    "stem": "A telecom customer changes an Order that is already in fulfillment in DRO: the 'Reserve Phone Number' Callout step already succeeded, but the 'Ship SIM Card' step has not started. Which DRO capability applies this change to the order being fulfilled?",
     "options": [
-      "DRO executes configured Rollback / Compensation steps (such as a Callout to release the reserved phone number) for completed steps while cancelling pending unstarted steps.",
-      "DRO leaves the phone number permanently reserved with no compensation mechanism.",
+      "In-Flight Order Changes, which update the fulfillment plan for the changed order while accounting for steps already executed.",
+      "The Billing Batch Scheduler, which regenerates the fulfillment plan on its next run.",
       "DRO deletes the Account record.",
       "DRO converts the cancelled order into a Renewal."
     ],
@@ -2819,7 +2819,7 @@
       0
     ],
     "multi": 1,
-    "explanation": "DRO In-Flight Order Changes and Cancellations support compensation/rollback logic for already-executed steps while cleanly cancelling queued steps."
+    "explanation": "DRO supports In-Flight Order Changes for orders already in fulfillment, updating the plan based on what changed and what has already executed. The Billing Batch Scheduler generates invoices, orders are not converted into renewals by a change, and the Account is not deleted."
   },
   {
     "id": "E3-Q45",
@@ -3722,7 +3722,7 @@
     "domain": "Configure, Price, Quote",
     "stem": "A Quote has 250 lines and takes several seconds to reprice when Instant Pricing is enabled. Which configuration option in Transaction Management improves the rep's editing experience without sacrificing pricing accuracy?",
     "options": [
-      "Enable Asynchronous Pricing / disable Instant Pricing so reps can make multiple edits in the Transaction Line Editor and run pricing on demand.",
+      "Turn off Instant Pricing so reps can make multiple edits in the Transaction Line Editor and reprice on demand (Reprice All).",
       "Delete half the Quote lines and put them in an email attachment.",
       "Turn off Decision Tables.",
       "Convert all products to One-Time."
@@ -3731,7 +3731,7 @@
       0
     ],
     "multi": 1,
-    "explanation": "Disabling Instant Pricing / using Asynchronous Pricing allows smooth batch editing on large quotes before executing the full Pricing Procedure."
+    "explanation": "Turning off Instant Pricing lets reps batch edits on large quotes and reprice on demand, without changing Pricing Procedure accuracy. Deleting lines, turning off Decision Tables, or converting products to One-Time does not address repricing performance and breaks quoting."
   },
   {
     "id": "E4-Q38",
@@ -4039,7 +4039,7 @@
       0
     ],
     "multi": 1,
-    "explanation": "HasLifecycleManagement marks an Asset as managed by ALM so state periods, actions, and Amend/Renew/Cancel flows govern its lifecycle."
+    "explanation": "HasLifecycleManagement indicates that an Asset is lifecycle-managed, so state periods, actions, and Amend/Renew/Cancel apply. It is system populated. It does not affect pricing, document generation, or force an end date on One-Time products."
   },
   {
     "id": "E4-Q56",

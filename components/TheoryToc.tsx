@@ -3,9 +3,26 @@
 import { useState } from "react";
 import type { TocItem } from "@/lib/theory";
 
+type TocGroup = {
+  heading: TocItem;
+  children: TocItem[];
+};
+
+function groupToc(items: TocItem[]): TocGroup[] {
+  const groups: TocGroup[] = [];
+  for (const item of items) {
+    if (item.level === 2) {
+      groups.push({ heading: item, children: [] });
+      continue;
+    }
+    groups.at(-1)?.children.push(item);
+  }
+  return groups;
+}
+
 export function TheoryToc({ items }: { items: TocItem[] }) {
   const [open, setOpen] = useState(false);
-  const headings = items.filter((item) => item.level === 2);
+  const groups = groupToc(items);
 
   return (
     <>
@@ -20,7 +37,7 @@ export function TheoryToc({ items }: { items: TocItem[] }) {
         </button>
         {open ? (
           <nav className="mt-3 rounded-2xl border border-line bg-elevated p-4" aria-label="Study guide contents">
-            <TocList items={headings} onNavigate={() => setOpen(false)} />
+            <TocList groups={groups} onNavigate={() => setOpen(false)} />
           </nav>
         ) : null}
       </div>
@@ -31,30 +48,45 @@ export function TheoryToc({ items }: { items: TocItem[] }) {
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
           Contents
         </p>
-        <TocList items={headings} />
+        <TocList groups={groups} />
       </nav>
     </>
   );
 }
 
 function TocList({
-  items,
+  groups,
   onNavigate,
 }: {
-  items: TocItem[];
+  groups: TocGroup[];
   onNavigate?: () => void;
 }) {
   return (
-    <ol className="space-y-2 text-sm">
-      {items.map((item) => (
-        <li key={item.id}>
+    <ol className="space-y-3 text-sm">
+      {groups.map((group) => (
+        <li key={group.heading.id}>
           <a
-            href={`#${item.id}`}
+            href={`#${group.heading.id}`}
             onClick={onNavigate}
-            className="block rounded-lg px-2 py-1 text-ink-muted hover:bg-muted hover:text-ink"
+            className="block rounded-lg px-2 py-1 font-medium text-ink hover:bg-muted"
           >
-            {item.text}
+            {group.heading.text}
           </a>
+          {group.children.length > 0 ? (
+            <ol className="mt-1 space-y-1 border-l border-line pl-3">
+              {group.children.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={onNavigate}
+                    className="block rounded-lg px-2 py-0.5 text-ink-muted hover:bg-muted hover:text-ink"
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : null}
         </li>
       ))}
     </ol>

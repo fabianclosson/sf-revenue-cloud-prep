@@ -1,311 +1,449 @@
-# Salesforce Certified Agentforce Revenue Management Consultant (Rev-Con-201) — Complete Study Guide
+# Salesforce Certified Revenue Management Consultant (Rev-Con-201) — Study Guide
 
-> **Target Audience:** Experienced Salesforce & RevOps architects transitioning from legacy Salesforce CPQ (`SBQQ`) / Salesforce Billing (`blng`) to **Agentforce Revenue Management on Core** (Revenue Lifecycle Management / Revenue Cloud on Core). Aligned to **Summer '25**.
+**Credential:** Salesforce Certified Revenue Management Consultant (formerly Revenue Cloud Consultant, exam code Rev-Con-201). The exam guide body refers to it as the "Agentforce Revenue Management Consultant Exam". Aligned to **Summer '25**.
 
----
+**Written for:** an experienced Salesforce admin / RevOps architect (Admin, Advanced Admin, App Builder, Sales Cloud Consultant) with legacy Salesforce CPQ (`SBQQ`) and lead-to-cash experience. Platform basics are assumed and skipped.
 
-## Exam Overview & Product-to-Cash Architecture
-
-- **Format:** 60 scored multiple-choice/multi-select questions (+ up to 5 unscored)
-- **Time:** 105 minutes
-- **Passing Score:** 63% (38/60)
-- **Scope:** End-to-end Product-to-Cash on the core Salesforce platform:
-  `Product Catalog Management (PCM)` → `Product Configurator & Pricing` → `Quote & Order Management` → `Salesforce Contracts (CLM)` → `Dynamic Revenue Orchestrator (DRO)` → `Asset Lifecycle Management (ALM)` → `Revenue Cloud Billing (Invoicing)`
-
-> **Core Mindset Shift for Legacy CPQ Architects:**
-> Everything in Agentforce Revenue Management runs on **core standard objects** (`Product2`, `PricebookEntry`, `Quote`, `QuoteLineItem`, `Order`, `OrderItem`, `Asset`, `Invoice`), not managed-package `SBQQ__` or `blng__` objects. It is **API-first**, powered by **Context Service**, **Business Rules Engine (BRE)**, **Constraint Rules Engine (CML)**, **Omnistudio / Flows**, and **Dynamic Revenue Orchestrator (DRO)**. Whenever an exam option suggests a legacy CPQ pattern (Twin Fields, `SBQQ__Subscription__c`, Price Rules, Summary Variables, Advanced Approvals `sbaa`, `blng__BillingRule`), treat it as a distractor.
+**Exam format:** 60 scored questions (+ up to 5 unscored) · 105 minutes · 63% to pass (38/60) · scenario-based, single answer plus "Choose 2" / "Choose 3".
 
 ---
 
-## Domain 1: Agentforce Revenue Management Platform Concepts (18%)
+## How to use this guide
 
-### Exam Objectives
-- Explain how to configure foundational Salesforce features for Agentforce Revenue Management, including flows, Lightning page components, permission set licenses, and permission sets.
-- Identify and describe Agentforce Revenue Management features, such as Context Service, Omnistudio, Business Rules Engine (BRE), and application programming interfaces (APIs).
-- Design context-aware dashboards and key performance indicators (KPIs) using native Salesforce reporting tools.
-- Describe core Agentforce Revenue Management fields, objects, and relationships between objects.
+1. Read the **coverage checklist** below to see where each official objective is covered.
+2. In each domain, skim **You already know**, study **What's new for you**, then drill **Exam traps** and **Key decisions**.
+3. Finish with the **comparison table** and **golden rules**, then take the mock exams in `exams.json`.
+4. Naming used here: "Revenue Cloud" = Revenue Cloud / Revenue Lifecycle Management **on core** (the product the exam tests). "Legacy CPQ" = the `SBQQ` managed package; "legacy Billing" = the `blng` managed package.
 
-### Key Concepts & Architecture
+---
 
-#### 1. Context Service
-Context Service provides an **in-memory data layer** that decouples Revenue Cloud engines (Product Discovery, Configurator, Pricing, Qualification, Order/Asset orchestration) from physical Salesforce sObjects.
-- **Context Definition:** A hierarchical blueprint of **Nodes** (e.g., `SalesTransaction`, `SalesTransactionItem`), **Attributes**, and **Context Tags**. Engines reference **Context Tags**, never hardcoded field API names.
-- **Predefined Context Definitions:**
-  - `SalesTransactionContext` — Quote and Order pricing/transaction processing
-  - `ProductDiscoveryContext` — Catalog browsing, search, and qualification
-  - `ConfiguratorContext` — Product Configurator runtime
-- **Extending Standard Definitions:** Never edit a predefined Context Definition directly. **Extend (clone)** the standard definition, add custom attributes and tags, configure **Context Mappings** (Input Mapping from sObjects, Persistence Mapping back to sObjects, or Quote-to-Order mapping), **Activate** it, and designate it as the active/default definition in Setup (e.g., Revenue Settings / Pricing Setup).
-- **Context Mapping:** Maps Context Nodes/Attributes to Salesforce objects and fields (e.g., mapping a custom `Region__c` field on `QuoteLineItem` into `SalesTransactionItem` so a Pricing Procedure can evaluate it).
+## Coverage checklist (official exam guide → section)
 
-#### 2. Business Rules Engine (BRE) & Decision Tables
-- **Expression Sets:** Declarative calculation and rule pipelines (Pricing Procedures and Qualification Procedures are specialized Expression Sets).
-- **Decision Tables:** High-performance, cached lookup tables that index Salesforce records (such as `PricebookEntry`, `PriceAdjustmentTier`, or qualification records) so BRE can query thousands of rows rapidly without governor-limit SOQL overhead.
-  - **Critical Operational Rule:** After inserting, updating, or loading records referenced by a Decision Table (or after deploying to a new org), you must **Refresh** the Decision Table (manually, via scheduled job, or via API/Flow) so the cached index reflects the new data.
-- **Decision Matrices:** Static/versioned tabular lookup matrices inside BRE for small/medium lookup grids.
+| # | Domain (weight) | Official objective | Where covered | Depth after this revision |
+|---|---|---|---|---|
+| 1.1 | Platform Concepts (18%) | Configure foundational Salesforce features: flows, Lightning page components, permission set licenses, permission sets | D1 · Flows behind buttons, Lightning components, PSLs and permission sets by name | Was thin (no names) → filled |
+| 1.2 | Platform Concepts | Identify and describe Context Service, Omnistudio, BRE, APIs | D1 · Context Service, BRE, Omnistudio, APIs | Covered → extended (mappings, Procedure Plans) |
+| 1.3 | Platform Concepts | Design context-aware dashboards and KPIs with native reporting | D1 · Reporting and KPIs | Was thin → filled |
+| 1.4 | Platform Concepts | Describe core fields, objects, and relationships | D1 · Core data model map (+ object tables in D3, D6, D7) | Scattered → consolidated map added |
+| 2.1 | Implementation Readiness (14%) | Plan readiness: licenses, permission sets, prerequisite feature toggles | D2 · Licenses, permission sets, toggles and setup order | Was thin → filled with named settings |
+| 2.2 | Implementation Readiness | Assign roles and responsibilities for cross-product execution | D2 · Stakeholders | Covered (kept short) |
+| 2.3 | Implementation Readiness | Develop scope of work and project plan | D2 · SOW and plan | Covered (generic PM trimmed) |
+| 2.4 | Implementation Readiness | Drive build, test, deployment, and adoption | D2 · Build, deploy, test, adopt | Covered → deployment specifics added |
+| 3.1 | Catalog Management (16%) | Explain Catalog Management core concepts and capabilities | D3 · Data model, selling models, attributes, bundles | Covered |
+| 3.2 | Catalog Management | Implement with out-of-the-box Catalog Management | D3 · Qualification, index, bundle decisions | Covered → index and component-only products added |
+| 4.1 | Configure, Price, Quote (18%) | Use Product Configurator to customize components/attributes and validate | D4 · Configurator and rules engines | Covered |
+| 4.2 | Configure, Price, Quote | Configure and apply pricing procedures to business cases | D4 · Pricing procedures, elements, recipes, procedure plans | Covered → element list, contract pricing, procedure selection added |
+| 4.3 | Configure, Price, Quote | Configure and generate an accurate pricing quote, including Agentforce | D4 · Transaction Line Editor, groups, ramps, approvals, Agentforce, usage | Covered → approvals naming corrected, usage added |
+| 5.1 | Contracts and Orders (11%) | Configure Salesforce Contracts | D5 · Salesforce Contracts | Covered → contract types/configs added |
+| 5.2 | Contracts and Orders | Configure Order Management | D5 · Orders and DRO | Covered → exact step types, decomposition scope added |
+| 6.1 | Asset Management (16%) | Explain Asset Management core concepts and capabilities | D6 · ALM data model | Covered |
+| 6.2 | Asset Management | Implement with out-of-the-box Asset Management | D6 · ARC, migration, renewal uplift | Covered → renewal uplift added |
+| 7.1 | Invoice Management (7%) | Explain Invoice Management core concepts and capabilities | D7 · Billing objects and flow | Covered |
+| 7.2 | Invoice Management | Implement with out-of-the-box Invoice Management | D7 · Invoice runs, credits, payments | Covered → scheduler and payment details added |
 
-#### 3. Omnistudio, Flows & Lightning Page Components
-- **Omnistudio:** Provides OmniScripts (guided flows), Data Mappers (formerly DataRaptors, used heavily in Document Generation and data transforms), and Integration Procedures (server-side orchestration).
-- **Salesforce Flows:** Screen Flows, Record-Triggered Flows, and **Flow Orchestration / Flow Approvals** handle guided selling, Asset lifecycle actions (Amend/Renew/Cancel), approval routing, and event-driven automation.
-- **Lightning Page Components:** Out-of-the-box components placed on Lightning Record Pages—such as **Browse Catalog**, **Transaction Line Editor (TLE)**, **Asset Lifecycle Viewer**, and **Fulfillment Plan / Workspace** components.
+**Audit result:** every objective had at least a mention, but these were missing or thin and are now filled: named PSLs/permission sets; named setup toggles and the flows behind buttons; Order Settings prerequisites; a consolidated object map; reporting/KPI guidance; product index rebuilds; component-only products and quantity scaling; the full pricing element list (including Volume vs Tier discount); how a pricing procedure is selected (default, Sales Transaction Type, Procedure Plan); contract pricing; Revenue Cloud approvals; usage-based selling; contract types; DRO step types; renewal price uplift; Billing Batch Scheduler details.
 
-#### 4. API-First Architecture
-Every UI action in Revenue Cloud is backed by **Connect REST APIs** and **Invocable Actions**, enabling headless commerce, ERP integration, and Agentforce actions:
-- **Place Sales Transaction API:** Unified composite API to create or update Quotes or Orders along with line items, attributes, and line groups in a single transaction, triggering pricing and validation.
-- **Product Discovery API:** Searches and qualifies catalog products and categories.
-- **Pricing API:** Executes Pricing Procedures on-demand for quotes, orders, or external carts.
-- **Asset Lifecycle APIs:** Initiate Assetization, Amend, Renew, and Cancel operations programmatically.
+---
 
-#### 5. Security & Native Reporting
-- **Permission Set Licenses (PSL) + Permission Sets:** Users must first be assigned the relevant **PSL** before they can be assigned Revenue Cloud **Permission Sets** (e.g., Product Catalog Management Designer, Pricing Admin/User, Context Service Admin, DRO Admin, Billing Admin). Clone standard permission sets to customize; group them into **Permission Set Groups** by persona.
-- **Context-Aware Dashboards & KPIs:** Built with native Salesforce Reports, Custom Report Types, and Dashboards across core objects (`Quote`, `Order`, `Asset`, `AssetStatePeriod`, `AssetAction`, `BillingScheduleGroup`, `Invoice`). Example KPIs: Active MRR/ARR (from `AssetStatePeriod`), Churn/Expansion (from `AssetAction` categories), Quote-to-Order conversion cycle time, Fulfillment SLA/Jeopardy rate (DRO), and Days Sales Outstanding / Invoice aging.
+## Domain 1: Platform Concepts (18%)
 
-> **Legacy CPQ (SBQQ) Trap — Domain 1:**
-> Legacy CPQ relied on automatic **Twin Fields** (matching API names across Quote Line, Order Product, and Subscription). Revenue Cloud has **no automatic Twin Fields**—you must extend the Context Definition, add attributes/tags, and configure **Context Mappings** to carry custom fields across engines and transactions.
+### You already know
+Flows, Lightning App Builder, permission sets / permission set licenses, reports, report types, dashboards, object relationships.
+
+### What's new for you
+
+**Three layers must all be right** when a Revenue Cloud feature "doesn't show": the org **license** exists, the user has the **permission set license + permission set**, and the org **setting/toggle** is on.
+
+**Permission set licenses (PSLs) seen in setup guides:** Revenue Cloud User (quotes, orders, assets) · Product Catalog Management Administrator · Product Discovery User · Product Configuration User · Salesforce Pricing Design Time · Salesforce Pricing Run Time · Billing.
+
+**Permission sets by name (standard, clone to customize):**
+
+| Area | Permission sets |
+|---|---|
+| Catalog / discovery | Product Catalog Management Designer, Product Discovery User |
+| Pricing / rules | Salesforce Pricing Admin, Salesforce Pricing Design Time User, Rule Engine Designer |
+| Context | Context Service Admin, Context Service Runtime |
+| Quoting / ordering | Product Configurator, Price and Tax Calculation for Quoting, Create Orders from Quotes, Assetize Order |
+| Fulfillment | DRO Admin User, Fulfillment Designer |
+| Billing | Billing Admin, Billing Operations User, Tax Admin |
+| Documents | Omnistudio Admin, Omnistudio User |
+
+Design-time = people who build; run-time = people who use. Some permission sets only appear after the related setting is enabled.
+
+**Flows behind buttons.** Revenue Cloud buttons launch flows, and Revenue Settings stores which flow each button runs:
+- Creating Orders from Quotes → `revenue_adv_q2o__CreateOrdersFromQuote`
+- Managing Assets (Amend, Renew, Cancel) → `runtime_revenue_arcflows__arcFlow`
+- Creating Contracts from Quotes → `rev_contracts__CreateCntrFromQuote`
+
+A button that "does nothing" while permissions are fine → check the flow configured in Revenue Settings and that it is active. Product Discovery ships a **Discover Products** flow and a **ProductGuidedSelectionIntegration** OmniScript.
+
+**Lightning components to recognize:** Browse Catalogs, Transaction Line Editor (quotes and orders), Product Configurator, Managed Asset Viewer, DRO Fulfillment Workspace / plan view.
+
+**Context Service.** An in-memory, hierarchical data layer (nodes → attributes → **context tags**) between engines and sObjects.
+- Predefined definitions include **SalesTransactionContext** (quotes/orders, pricing) and **ProductDiscoveryContext** (browse, search, qualification). Treat predefined definitions as templates: **extend** them, add attributes/tags, map fields, then **activate** and select the extended definition.
+- **Context mappings** bind nodes/attributes to objects and fields. Standard mapping names you will see: `QuoteEntitiesMapping`, `OrderEntitiesMapping`. Mappings cover reading into context and saving back (persistence).
+- Custom field not reaching pricing, or blank after save → check the extended definition is active and selected, the tag used by the procedure matches, and both read and save mappings exist.
+
+**Business Rules Engine (BRE).** Expression Sets, **Decision Tables** (cached lookups over sObject records) and Decision Matrices. Pricing Procedures and Qualification Procedures are BRE constructs. **Refresh / sync** Decision Tables after data changes (Salesforce Pricing Setup → Sync Pricing Data) or lookups return stale or empty results.
+
+**Omnistudio.** OmniScripts, Data Mappers, Integration Procedures; used by Document Generation and guided product selection.
+
+**APIs (API-first).** Place Sales Transaction API (create/update a quote or order with lines, attributes, groups in one call, with pricing), Product Discovery APIs, Pricing APIs, Asset lifecycle invocable actions (amend, renew, cancel). Prefer transaction-level calls over per-line loops so bundle, volume and derived pricing see the whole transaction.
+
+**Core data model map**
+
+| Stage | Objects and links |
+|---|---|
+| Catalog | `ProductCatalog` → `ProductCategory` ← `ProductCategoryProduct` → `Product2`; `Product2.Based On` → `ProductClassification` → attributes; `ProductSellingModel` ↔ `ProductSellingModelOption` ↔ `Product2` |
+| Bundles | Parent `Product2` → `ProductComponentGroup` → `ProductRelatedComponent` → child `Product2`; `ProductRelationshipType` |
+| Price | `PricebookEntry` = `Product2` + `Pricebook2` + currency + `ProductSellingModel`; `PriceAdjustmentSchedule` → `PriceAdjustmentTier`; `ContractItemPrice` (master-detail to `Contract`) |
+| Transaction | `Quote` → `QuoteLineItem`, `QuoteLineGroup`; `Order` → `OrderItem`; `SalesTransactionType` → pricing procedure |
+| Fulfillment | `OrderItem` → decomposition → fulfillment order lines → `FulfillmentStep` in a Fulfillment Plan |
+| Assets | `Asset` → `AssetStatePeriod`, `AssetAction` → `AssetActionSource` → `OrderItem`; `AssetContractRelationship` → `Contract` |
+| Billing | `OrderItem` → `BillingSchedule` → `BillingScheduleGroup`; `BillingPolicy` → `BillingTreatment` → `BillingTreatmentItem`; `Invoice` → `InvoiceLine`; `CreditMemo`, `Payment`; `BillingBatchScheduler` → `InvoiceBatchRun` |
+
+**Reporting and KPIs.** Use native reports, custom report types and dashboards on core objects:
+- Recurring revenue and point-in-time quantity: `AssetStatePeriod`; current values: `Asset.CurrentQuantity`, `Asset.CurrentMrr`.
+- Expansion / contraction / churn: `AssetAction` by category with `MrrChange`, `QuantityChange`.
+- Quote cycle time and discounting: `Quote`, `QuoteLineItem`.
+- Fulfillment performance and jeopardy: DRO fulfillment plans and steps.
+- Billing: `BillingSchedule` (`BilledAmount`, period amounts), `Invoice` status and balances, credit memos and payments.
+- "Context-aware" = report on the lifecycle state and transaction context (asset state at a date, amendment vs renewal), not on static records only. Revenue Management Intelligence apps exist but the objective names **native** reporting tools.
+
+### Exam traps
+- Twin Fields do not exist on core. Custom fields move through extended context definitions and mappings.
+- A predefined context definition is extended, not edited.
+- Decision Table not refreshed = old or missing prices, even though the records exist.
+- Missing button: license → permission set (with its PSL) → setting, in that order. If others can see it, start with the user's permission sets.
+- Legacy `SBQQ__` / `blng__` objects in an answer are distractors.
+
+### Key decisions
+| Need | Choose |
+|---|---|
+| Custom field used by pricing or qualification | Extend context definition + mapping + tag |
+| Large lookup of Salesforce records in rules | Decision Table (refresh after loads) |
+| Small static lookup grid | Decision Matrix |
+| Guided multi-step UI without code | Screen Flow with invocable actions, or OmniScript |
+| Headless quote/order creation | Place Sales Transaction API |
+| Carry a field from quote line to order product | Context mapping between Quote and Order mappings |
 
 ---
 
 ## Domain 2: Implementation Readiness (14%)
 
-### Exam Objectives
-- Plan implementation readiness, including required licenses, permission sets, and prerequisite feature toggles.
-- Assign roles and responsibilities to stakeholders for cross-product project execution.
-- Develop an Agentforce Revenue Management scope of work and project plan.
-- Drive implementation through build, test, deployment, and adoption.
+### You already know
+Project phases, RACI, SOW, sandbox strategy, UAT, change control, adoption basics. Only Revenue Cloud specifics are below.
 
-### Key Concepts & Consultant Best Practices
+### What's new for you
 
-#### 1. Prerequisite Feature Toggles & Activation Sequence
-Revenue Cloud on Core is modular; features must be enabled in Setup in dependency order:
-1. Assign core **Permission Set Licenses (PSLs)** and **Permission Sets** to the implementation admin.
-2. Enable **Context Service** and verify predefined Context Definitions.
-3. Enable **Product Catalog Management (PCM)** and **Product Discovery** (including catalog indexing).
-4. Enable **Pricing** (configure Default Pricing Procedure and Pricing Recipes; refresh Decision Tables).
-5. Enable **Product Configurator** (choose BRE Configuration Rules or Constraint Rules Engine / CML).
-6. Enable **Transaction Management** (Quote & Order settings, Transaction Line Editor).
-7. Enable **Salesforce Contracts / Document Generation**, **Dynamic Revenue Orchestrator (DRO)**, **Asset Lifecycle Management (ALM)**, and **Revenue Cloud Billing** as required by scope.
+**Setup order and toggles (from setup guides):**
+1. Check licenses in Company Information (Permission Set Licenses list).
+2. Assign yourself the admin permission sets.
+3. **Revenue Settings → Enable Revenue Cloud Features** (main switch; setup guides state it cannot be turned off again, so confirm before enabling in a real org).
+4. Revenue Settings: set the flows for Creating Orders from Quotes, Managing Assets, Creating Contracts from Quotes.
+5. **Order Settings:** Enable Negative Quantity, Enable Zero Quantity, Enable Enhanced Commerce Orders (marked required for Revenue Cloud; negative/zero quantities are how amendments and cancellations are represented).
+6. Revenue Settings: **Instant Pricing**, **Configure Products at Runtime**.
+7. Salesforce Pricing Setup: default pricing procedure, pricing recipes, **Sync Pricing Data**.
+8. **Billing Settings:** enable Billing (no package to install) and the setting that creates billing schedules from a flow when an order is activated; set default billing rules.
+9. Procedure Plan Definitions only if needed (Revenue Settings → Procedure Plan Orchestration for Pricing).
 
-#### 2. Cross-Product Stakeholder Roles & RACI
-Product-to-Cash touches every revenue team. Consultants must establish clear ownership early:
-- **Executive Sponsor:** Resolves cross-functional trade-offs, approves scope/budget, champions adoption.
-- **Product Management / Catalog Owner:** Owns SKU rationalization, `ProductClassification` taxonomy, attributes, bundles, and `ProductSellingModel` strategy.
-- **Pricing / Deal Desk Lead:** Owns Pricing Procedures, discount tiers, approval thresholds, and margin governance.
-- **Sales Ops:** Owns Quote/Opportunity workflow, Lightning pages, Agentforce quoting guardrails, and sales rep enablement.
-- **Legal:** Owns Contract types, Clause Library, Document Generation templates, redlining, and e-signature workflow.
-- **Fulfillment / IT Operations:** Owns DRO Decomposition Rules, technical product catalog, external provisioning callouts, and Jeopardy SLAs.
-- **Finance / Billing Ops:** Owns Legal Entities, Billing Policies/Treatments, Tax Engine integration, Credit Memos, and ERP/GL reconciliation.
+Billing in Revenue Cloud is built in (license + permission sets + setting). Legacy Salesforce Billing is a managed package; do not install it.
 
-#### 3. Scoping, SOW & Phased Project Plan
-- Conduct **Discovery workshops** mapped end-to-end (Catalog → Quote → Contract → Order → Fulfillment → Asset → Invoice) before writing the SOW.
-- Identify **high-risk workstreams** early: SKU rationalization (reducing legacy SKU sprawl via Attributes and Selling Models), ERP/Tax/Payment gateway integrations, and legacy Asset/Subscription migration (which requires historical `AssetStatePeriod` and `AssetActionSource` records).
-- Favor a **phased / MVP rollout** (e.g., Phase 1: Core Catalog, CPQ & Orders for primary product line; Phase 2: DRO, ALM Amendments/Renewals & Billing) over a high-risk big bang.
-- Document explicit **assumptions, exclusions, entry/exit criteria**, and change-control governance in the SOW.
+**Stakeholders specific to Product-to-Cash:** Product Management (catalog, classifications, selling models), Pricing / Deal Desk (procedures, discounts, approvals), Sales Ops (quote experience), Legal (contract types, clauses, templates), Fulfillment / IT (DRO decomposition, integrations), Finance (legal entities, billing policies, tax, ERP).
 
-#### 4. Build, Test, Deployment & Adoption
-- **Metadata vs. Reference Data:** Revenue Cloud deployments require TWO pipelines:
-  - **Metadata** (SFDX / DevOps Center / CI/CD): Extended Context Definitions, Expression Sets / Pricing Procedures, Flows, Lightning Pages, Permission Sets, Custom Fields.
-  - **Configuration / Reference Data** (SFDMU, Data Loader, IDX Workbench, Plan/Dataset tools): `ProductCatalog`, `ProductCategory`, `ProductClassification`, `AttributeDefinition`, `Product2`, `ProductSellingModel`, `PricebookEntry`, `PriceAdjustmentSchedule`, DRO Decomposition Rules, Billing Policies/Treatments.
-- **Post-Deployment Checklist (High-Frequency Exam Topic):** In each target sandbox/production org: (1) verify feature toggles are ON, (2) activate extended Context Definitions and Pricing Procedures, (3) **refresh Decision Tables**, (4) re-index Product Catalog / Product Discovery, (5) assign PSLs and Permission Sets.
-- **Testing & Adoption:** Execute end-to-end **SIT** (System Integration Testing with ERP/Tax/Fulfillment) and persona-based **UAT** covering full lifecycle paths (New Sale → Amend → Renew → Cancel → Credit Memo). Drive adoption via role-based training, super-user networks, and hypercare KPIs.
+**SOW / plan specifics:** scope SKU rationalization, legacy asset migration (state periods, action sources, contract relationships), ERP/tax integrations, and data migration separately. Phase by lifecycle stage rather than big bang.
 
-> **Legacy CPQ (SBQQ) Trap — Domain 2:**
-> In legacy CPQ, installing the managed package turned on most capabilities automatically. In Revenue Cloud core, forgetting to assign a **Permission Set License (PSL)** before a Permission Set, failing to **activate** a cloned Context Definition/Pricing Procedure, or failing to **refresh Decision Tables** after data migration breaks runtime execution in UAT/Prod.
+**Build and deployment specifics:**
+- Two pipelines: **metadata** (context definitions, expression sets / pricing procedures, flows, permission sets, page layouts) and **configuration data** (products, classifications, selling models, price book entries, adjustment tiers, decomposition rules, billing policies). Configuration data needs a data tool and external IDs; change sets do not carry it.
+- The Revenue Management developer guide publishes a **metadata deployment reference** with a deployment sequence per module (PCM, Pricing, Configurator, Transaction Management, DRO, Usage Management, Billing, Contracts).
+- **Post-deployment / post-refresh runbook:** toggles on, extended context definitions and procedures active, Decision Tables refreshed/synced, product index rebuilt, PSLs and permission sets assigned.
+- Test end-to-end per persona: new sale → order → asset → amend / renew / cancel → billing schedule → invoice → credit memo, plus migrated assets.
+
+### Exam traps
+- Assigning a permission set without its PSL fails.
+- Deployed pricing data is invisible until Decision Tables are synced.
+- New products missing from search when the index is used → rebuild the index.
+- Create Order does nothing → flow mapping in Revenue Settings.
+
+### Key decisions
+| Situation | Action |
+|---|---|
+| Feature missing for one user only | Permission set / PSL |
+| Feature missing for everyone | License or org setting |
+| Need amendment/cancellation lines | Negative and zero quantity enabled in Order Settings |
+| Moving catalog and pricing between orgs | Metadata deployment + data migration with external IDs |
 
 ---
 
 ## Domain 3: Catalog Management (16%)
 
-### Exam Objectives
-- Explain Catalog Management core concepts and capabilities.
-- Given a scenario, implement a solution using the appropriate out-of-the-box Catalog Management functionality.
+### You already know
+`Product2`, price books, price book entries, product families, bundles conceptually.
 
-### Core Data Model & Capabilities
+### What's new for you
 
-| Object | Role | Exam Key Points |
-|---|---|---|
-| `ProductCatalog` & `ProductCategory` | Commercial browsing hierarchy | Supports multi-level categories; a single `Product2` can belong to multiple categories. Powers **Browse Catalog**. |
-| `ProductClassification` | Reusable attribute template | Defines a shared set of attributes inherited by multiple `Product2` records (e.g., *SaaS Subscription* classification → *Region*, *Support Tier*, *Storage*). |
-| `AttributeDefinition` & `AttributeCategory` | Configurable product characteristics | Supports Text, Number, Checkbox, Date, and Picklist (`AttributePicklist` / `AttributePicklistValue`). Eliminates SKU explosion. |
-| `ProductSellingModel` (PSM) | Commercial selling structure | Types: **One-Time**, **Term-Defined** (fixed term with renewal/end date), **Evergreen** (auto-continuing until cancelled). Defines `PricingTerm` and `PricingTermUnit`. |
-| `ProductSellingModelOption` | Junction between `Product2` and `ProductSellingModel` | Allows ONE `Product2` to be sold as Monthly Term-Defined, Annual Term-Defined, Evergreen, and/or One-Time. |
-| `PricebookEntry` | Links `Product2`, `Pricebook2`, Currency, AND `ProductSellingModel` | Each Product + Selling Model combination needs its own `PricebookEntry` in a Price Book. |
-| `ProductComponentGroup` | Logical grouping of child components inside a bundle | Controls visual grouping and Min/Max selection constraints (analogous to SBQQ Product Features). |
-| `ProductRelatedComponent` | Parent-to-child bundle relationship | Controls default/min/max quantity, Required vs Optional, `DoesBundlePriceIncludeChild`, and configurability. |
-| `ProductRelationshipType` | Classifies component relationships | Defines bundle/set/accessory semantics between parent and child products. |
+**Catalog structure:** `ProductCatalog` → `ProductCategory` (nested) ← `ProductCategoryProduct` → `Product2`. A product can sit in several categories. A product in no category is not on a "shelf" in Browse Catalogs.
 
-#### Qualification & Disqualification Rules
-- **Product Qualification Procedures** (powered by BRE & Decision Tables) dynamically evaluate whether a user/account is eligible to see or buy specific products or categories based on attributes like Account Country, Segment, Industry, or existing Entitlements.
-- **Disqualification:** Products can either be hidden completely or displayed as disqualified with a reason message explaining why they are unavailable.
+**Products:** `Product2` has **Product Type** (None = simple, Bundle = package) and **Configure During Sale** (Allowed lets the rep open the configurator). **Sell only with other products** (`IsSoldOnlyWithOtherProds`) makes a product component-only; such a product cannot be placed in a category.
 
-#### Static vs. Configurable Bundles
-- **Static Bundle:** Fixed child components and quantities; cannot be altered during quoting (fast add-to-quote).
-- **Configurable Bundle:** Opens in Product Configurator so reps can select optional components, adjust quantities within Min/Max, and set product attributes.
+**Selling models:** `ProductSellingModel` types **One-Time**, **Term-Defined**, **Evergreen**, with pricing term and term unit. `ProductSellingModelOption` links models to one `Product2`, so one SKU can be sold monthly, annually, evergreen or one-time. Each product + selling model (+ currency, price book) needs its own `PricebookEntry`.
 
-> **Legacy CPQ (SBQQ) Trap — Domain 3:**
-> Legacy CPQ often required separate SKUs for Monthly vs. Annual vs. Perpetual, and used per-product Configuration Attributes, Product Features, and Product Options. In PCM, consolidate into **one `Product2`** with multiple `ProductSellingModelOption` records, inherit attributes via `ProductClassification`, and structure bundles with `ProductComponentGroup` + `ProductRelatedComponent`. Remember: `PricebookEntry` now includes `ProductSellingModelId`.
+**Attributes:** `AttributeDefinition` (Text, Number, Picklist via `AttributePicklist` / values, Checkbox, Date), grouped by `AttributeCategory`. `ProductClassification` is the template (`Product2` "Based On"). `ProductAttributeDefinition` holds product-level overrides: default value, read-only, hidden, price-impacting; `OverrideContextId` scopes an override to a bundle root.
+
+**Bundles:** `ProductComponentGroup` (group cardinality min/max) and `ProductRelatedComponent` (default quantity, `MinQuantity`, `MaxQuantity`, `IsComponentRequired`, `IsDefaultComponent`, `DoesBundlePriceIncludeChild`, `QuantityScaleMethod` = **Proportional** or **Constant**). Nested bundles are supported. Static bundle = fixed structure; configurable bundle = opened in the configurator.
+
+**Qualification / disqualification:** qualification procedures on BRE with Decision Tables (PCM ships `ProductQualificationDT`, `ProductDisqualificationQualificationDT`, `ProductCategoryQualificationDT` and the category disqualification table). Rules can hide a product/category or show it disqualified with a reason. Custom account fields need `ProductDiscoveryContext` extended.
+
+**Index:** Product Discovery can use a product index (Index and Search Configuration → Rebuild Index). Full rebuild after big changes or search/filter field changes; partial rebuild for small changes. If the index is used and not rebuilt, search shows old names and misses new products.
+
+### Exam traps
+- Separate SKUs per term is the legacy habit; use selling models.
+- `PricebookEntry` is also keyed by selling model.
+- Attributes are inherited from classifications; don't recreate per product.
+- Product missing for one customer → qualification rule; missing for everyone → category, price book entry, selling model option, or index.
+
+### Key decisions
+| Requirement | Choose |
+|---|---|
+| Same product, several terms/frequencies | One `Product2` + several `ProductSellingModelOption` + price book entries |
+| Shared attributes across many products | `ProductClassification` |
+| Different default/read-only on one product | `ProductAttributeDefinition` override |
+| Fixed package, no changes | Static bundle |
+| Child quantity grows with parent quantity | `QuantityScaleMethod` = Proportional |
+| Child sold once regardless of parent quantity | `QuantityScaleMethod` = Constant |
+| Restrict who can buy | Qualification / disqualification rules |
+| Add-on never sold alone | Sell only with other products |
 
 ---
 
 ## Domain 4: Configure, Price, Quote (18%)
 
-### Exam Objectives
-- Use the Product Configurator tool to customize the components and attributes of a product and validate the configuration.
-- Configure and apply pricing procedures to customer-specific business cases.
-- Given a set of customer requirements, including using Agentforce, configure and generate an accurate pricing quote.
+### You already know
+Price books, discounts, quote approvals conceptually, subscriptions, proration, amendments.
 
-### 1. Product Configurator & Rules Engines
-Revenue Cloud supports two declarative configuration rule engines:
-1. **Business Rules Engine (BRE) Configuration Rules:** Suitable for straightforward inclusion, exclusion, validation, and attribute-defaulting rules.
-2. **Constraint Rules Engine using Constraint Modeling Language (CML):** A declarative domain-specific language (compiled by the Constraint Rules Engine) built for complex, multi-level, interdependent product configurations, mathematical cardinality constraints, and high-scale bundles.
-   - **Critical Verified Rule:** When you enable **Constraint Rules Engine** in Product Configurator, **any rules created using Business Rules Engine no longer execute**. However, you can export existing BRE rules and convert them into CML code.
-- **Configurator Flow / UI:** Renders component groups, attributes, instant validation messages, and real-time pricing feedback inside the Quote/Order flow.
+### What's new for you
 
-### 2. Pricing Procedures, Recipes & Elements
-- **Pricing Procedure:** A specialized BRE **Expression Set** that defines the exact, customizable sequence of pricing steps (replacing legacy CPQ's fixed waterfall).
-- **Pricing Recipe:** Maps Salesforce pricing objects to the **Decision Tables** consumed by Pricing Procedure elements.
-- **Core Pricing Elements:**
-  - **List Price:** Fetches base unit price from `PricebookEntry` (matched by Product, Price Book, Currency, and `ProductSellingModel`).
-  - **Attribute-Based Adjustment:** Modifies price based on selected product attributes (e.g., *Region = EU* adds +10%).
-  - **Bundle-Based Adjustment:** Applies discounts or price overrides when a product is purchased inside a specific parent bundle.
-  - **Volume Discount (Tiered / Slab / Block):** Applies quantity-based discounts via `PriceAdjustmentSchedule` and `PriceAdjustmentTier`.
-  - **Price Adjustment Matrix / Formula-Based Pricing / Derived Pricing:** Supports custom multi-criteria adjustments, mathematical formulas, or deriving price as a percentage of another product (e.g., *Premium Support = 20% of Software Net Price*).
-  - **Manual Discount & Net Total / Subtotal:** Incorporates rep-entered discounts, proration, and aggregates line/quote totals.
-- **Versioning & Effective Dates:** Pricing Procedures support versioning with Effective Start/End Dates and Rank, allowing safe cutover of seasonal or new-year pricing without disrupting active quotes.
+**Product Configurator**
+- Two rules engines: **BRE configuration rules** and **Constraint Rules Engine (CML)**. The engine is chosen through **Transaction Processing Types**.
+- Verified: when Constraint Rules Engine is enabled, BRE configuration rules **no longer execute**; BRE rules can be exported and converted to CML.
+- CML: declarative types, variables, require/exclude/cardinality constraints compiled by the Constraint Rules Engine. Use it for complex, multi-level, quantitative constraints.
+- Configurator UI toggles: Product Validation, Instant Pricing. Rule **scope** is one product or the whole transaction.
 
-### 3. Quote Management, Ramp Deals, Approvals & Agentforce
-- **Transaction Line Editor (TLE):** Lightning component for editing Quote/Order lines, applying discounts, managing **Quote Line Groups**, setting start/end dates, and toggling **Instant Pricing** vs. **Async Pricing** (for large quotes with hundreds of lines).
-- **Ramp Deals:** Splits a multi-year subscription into time-phased segments (e.g., Year 1: 100 seats @ $10, Year 2: 150 seats @ $9, Year 3: 200 seats @ $8) on a single quote, propagating segments accurately to Order, `AssetStatePeriod`, and Billing Schedules.
-- **Approvals:** Uses native **Salesforce Flow Approvals (Flow Orchestration)** for multi-step, parallel, or conditional discount/deal-desk approvals—no managed package required.
-- **Agentforce for Quoting:** Sales reps can use Agentforce natural-language prompts to search the catalog, configure products, generate or update quotes, apply policy-compliant discounts, and summarize quote changes—grounded in Revenue Cloud's standard Connect APIs and Invocable Actions while respecting user permissions, qualification rules, and pricing procedures.
+**Pricing Procedures** (BRE expression sets). Elements in the standard procedure and their sources:
 
-> **Legacy CPQ (SBQQ) Trap — Domain 4:**
-> Do NOT pick Price Rules, Summary Variables, QCP (Quote Calculator Plugin JS), or Advanced Approvals (`sbaa`). Use **Pricing Procedures + Decision Tables + Pricing Recipes** for pricing logic, **Constraint Rules Engine (CML)** for complex configuration constraints (remembering it disables BRE config rules), and **Flow Approvals** for deal approvals.
+| Element | What it does / reads |
+|---|---|
+| List Price | Price Book Entries decision table; inputs product, price book, product selling model |
+| Volume Discount | Quantity bands from `PriceAdjustmentTier`; **Range** method: reached tier applies to all units |
+| Tier Discount | Same tier records; **Slab** method: each band priced at its own discount |
+| Attribute-Based Price | `AttributeBasedAdjustment` |
+| Bundle-Based Price | `BundleBasedAdjustment` |
+| Formula Based Pricing | Calculations inside the element |
+| Manual Discount | Rep-entered amount or percentage |
+| Subscription Pricing | Price × pricing term count |
+| Proration | Multiplier for partial periods (used with Subscription Pricing) |
+| Price Adjustment Matrix | Custom decision tables / custom objects |
+| Derived Price | Price from another line or a header total |
+| Price Tracking | Min/max price range |
+| Price Revision | Renewal uplift (see D6) |
+| Rounding Values, Aggregate Price (SUM/AVG/MAX/MIN), Discount Distribution Service | Rounding, aggregation, spreading discounts with floor limits |
+| Control elements | List Operation, List Group, Map Line Item, Assignment, Price Setting |
+
+Contract-based pricing is supported through these elements with a contract-pricing check and List Operation filtering.
+
+**Pricing Recipes** list the decision tables that belong to pricing so they can be refreshed together.
+
+**Which procedure runs?**
+- **Default pricing procedure** unless overridden.
+- **Sales Transaction Type:** a standard object linking a named scenario to a pricing procedure; when its lookup is set on the quote, that procedure runs. Good for alternative paths without chaining.
+- **Procedure Plan Definition:** primary object Quote or Order, context definition, read/save mappings, sections (e.g., Pricing Procedure) with resolution by default, rule criteria or lookup table. Used to sequence/branch procedures, e.g., different logic for quotes vs orders. Enable **Procedure Plan Orchestration for Pricing** in Revenue Settings (with the option to exclude default and Sales Transaction Type procedures).
+- Procedure versions use effective dates; rank resolves overlaps.
+
+**Contract pricing:** `ContractItemPrice` (master-detail to `Contract`; item = `Product2` or `ProductCategory`; price or discount amount/percentage; selling model; start/end). Negotiated prices for a contract's account.
+
+**Transaction Line Editor:** Instant Pricing, Manage Header Adjustment, Add Assets, Add Group, Reprice All, Add Product. **QuoteLineGroup** stores group info and aggregated subtotals, optional group discount, and ramp segment dates (`IsRamped`). Groups also support ramp deals for groups.
+
+**Ramp deals:** one quote split into time segments, each with its own quantity/price/discount. Needs a term (start and end), and the product must be allowed to ramp. Segments flow to order, asset state periods and billing. Ramps differ from groups (organizational) and from later amendments (not agreed up front).
+
+**Approvals:** Revenue Cloud quote approvals are **flow approval processes** (Salesforce documents them as Advanced Approvals in Revenue Cloud). Objects: Approval Submission, Approval Work Item, Flow Orchestration Instance. Statuses include Needs Review, In Review, Approved, Rejected. Not the legacy CPQ Advanced Approvals managed package (`sbaa`).
+
+**Agentforce quoting:** the objective explicitly includes Agentforce. Agents act through standard Revenue Cloud actions/APIs, so catalog qualification, pricing procedures, permissions and approvals still apply.
+
+**Usage-based selling (prep trail includes Usage Management):** `UsageResource`, `ProductUsageResource`, `ProductUsageGrant` (included allowance, overage chargeable), `RateCard` / `RateCardEntry`. `Product2.UsageModelType` (Anchor, Pack, Commit…). Usage → Transaction Journals → Usage Summaries → rating. Rate-card decision tables must be refreshed. On `BillingScheduleGroup`, `AnchorProdtBillingSchdGrpId` links a usage product to its anchor product's group.
+
+### Exam traps
+- Enabling CML stops BRE configuration rules.
+- Volume Discount (Range) vs Tier Discount (Slab) — read which behavior the scenario wants.
+- Price Rules, Summary Variables, QCP, `sbaa` = legacy distractors.
+- Changed tiers not applied → refresh the decision tables.
+- "No list price" → no active price book entry for product + price book + currency + selling model, or stale decision table.
+
+### Key decisions
+| Requirement | Choose |
+|---|---|
+| Simple require/exclude/validate | BRE configuration rules |
+| Complex interdependent constraints | Constraint Rules Engine (CML), converting BRE rules |
+| Discount on all units once a band is reached | Volume Discount (Range) |
+| Different discount per quantity band | Tier Discount (Slab) |
+| Price as % of other lines | Derived Price |
+| Negotiated account/contract price | Contract pricing (`ContractItemPrice`) |
+| Alternate procedure for a subset of quotes, no chaining | Sales Transaction Type |
+| Different logic for quotes vs orders, or sequenced procedures | Procedure Plan |
+| Multi-year committed growth | Ramp deal |
+| Large quotes slow to reprice | Turn off Instant Pricing and reprice on demand (Reprice All) |
 
 ---
 
 ## Domain 5: Contracts and Orders (11%)
 
-### Exam Objectives
-- Given a scenario, configure Salesforce Contracts to meet business requirements.
-- Given a scenario, configure Order Management to meet business requirements.
+### You already know
+Standard `Contract`, `Order`, `OrderItem`, activation, contract statuses.
 
-### 1. Salesforce Contracts (CLM) & Document Generation
-- **Contract Creation:** Generate Contracts directly from an Opportunity, Quote, or Order using standard Flows/actions.
-- **Contract Lifecycle:** Configurable Contract Types, statuses (Draft → In Review → Negotiating → Pending Signature → Activated), and version tracking.
-- **Clause Library & Templates:** Legal manages reusable clauses and alternate clause language; **Document Generation** merges Salesforce data (via OmniStudio Data Mappers and Microsoft Word/PowerPoint templates) into DOCX/PDF quotes and contracts.
-- **Redlining & E-Signature:** Supports external redlining via Microsoft 365 / Word add-in (tracking clause changes back into Salesforce) and native e-signature integrations (e.g., DocuSign).
+### What's new for you
 
-### 2. Order Management & Dynamic Revenue Orchestrator (DRO)
-- **Order Creation & Activation:** Orders are created from accepted Quotes (or via Place Sales Transaction API). **Activating an Order** is the pivotal trigger that can initiate:
-  1. **Dynamic Revenue Orchestrator (DRO)** fulfillment,
-  2. **Assetization** (creating/updating `Asset`, `AssetStatePeriod`, `AssetAction`),
-  3. **Billing Schedule Creation** (via Order to Billing Schedule API).
-- **Commercial vs. Technical Products & Decomposition:**
-  - **Commercial Products** are what sales reps quote and sell (e.g., *Enterprise Cloud Suite*).
-  - **Decomposition Rules** & **Mapping Rules** translate commercial `OrderItem` records into one or more **Technical Products / Fulfillment Order Line Items** (e.g., *Provision Cloud Tenant*, *Ship Hardware Appliance*, *Activate Support Portal*) with mapped attribute values.
-- **Fulfillment Plans & Fulfillment Steps:**
-  - DRO dynamically builds a **Fulfillment Plan** (directed acyclic graph of tasks) using **Fulfillment Step Definition Groups** and **Step Dependencies**.
-  - **Step Types:** **Callout** (invoke external provisioning/ERP APIs), **Auto-Task / Flow** (internal Salesforce automation), **Manual Task** (assigned to fulfillment queues), and **Pause / Wait** (wait for external milestone or date).
-  - **Jeopardy & SLA Management:** Monitors step durations and flags at-risk orders before SLA breach.
-  - **In-Flight Order Changes (Supplemental Orders):** Handles customer modifications or cancellations *while an order is already being fulfilled*, recalculating impacted fulfillment steps (cancelling/re-running/rolling back only what changed) without restarting unaffected steps.
+**Salesforce Contracts**
+- Contracts can be created from quotes through the flow configured in Revenue Settings (Creating Contracts from Quotes).
+- **Contract Types, Contract Record Types, and Contract Type Configs** control behavior per contract type; lifecycle states are mapped to record types through object state definitions.
+- Clause library, document templates, versioning, redlining, e-signature.
+- **Document Generation** uses Omnistudio; client-side and server-side generation exist.
+- Obligation management tracks contractual obligations.
+- `ContractItemPrice` holds contract pricing; `AssetContractRelationship` links assets to contracts.
 
-> **Legacy CPQ (SBQQ) Trap — Domain 5:**
-> Legacy CPQ had no built-in order decomposition or fulfillment orchestration. Know DRO's vocabulary cold: **Decomposition Rules** (Commercial → Technical), **Fulfillment Plan**, **Fulfillment Step Definition Group**, **Callout / Flow / Manual Task**, **Jeopardy**, and **In-Flight Order Changes**.
+**Orders**
+- Orders come from quotes via the Create Orders from Quotes flow, or via Place Sales Transaction API.
+- Order Settings prerequisites: negative quantity, zero quantity, enhanced commerce orders.
+- **Activating an order** drives DRO fulfillment, assetization, and billing schedule creation (Order to Billing Schedule API).
+
+**Dynamic Revenue Orchestrator (DRO)**
+- **Decomposition:** commercial product → technical product(s) via Product Fulfillment Decomposition Rules (source product or source classification, destination product, priority). Technical products use the Technical record type and a **Decomposition Scope** (e.g., Order Line Item). A technical product is optional for simple products.
+- **Design:** Fulfillment Workspace → Fulfillment Step Definition Groups → steps → dependencies. Scenarios decide which steps apply.
+- **FulfillmentStep.StepType** values: `AutoTask`, `Callout`, `ManualTask`, `Milestone`, `Pause`, `StagedAssetize`. Manual task allocation: ContextBased, LeastLoaded, RoundRobin.
+- Runtime: a Fulfillment Plan per order.
+- **Jeopardy rules** flag steps at risk against SLAs; fallout management handles failures.
+- **In-flight order changes:** changes to an order already in fulfillment are decomposed and applied to the plan.
+- Time-aware fulfillment uses asset state to decide add / modify / disconnect.
+
+### Exam traps
+- Legacy CPQ had no native decomposition/orchestration; DRO vocabulary is new.
+- Decomposition answers "what work"; orchestration answers "who and when".
+- Draft orders are not fulfilled, assetized or billed.
+
+### Key decisions
+| Requirement | Choose |
+|---|---|
+| Different fulfillment work than the sold product | Decomposition rule to technical products |
+| Call an external system | Callout step |
+| Human task | Manual Task step |
+| Wait for an external event or date | Pause or Milestone step |
+| SLA risk visibility | Jeopardy rules |
+| Contract behavior by type | Contract Type + Contract Type Config |
 
 ---
 
 ## Domain 6: Asset Management (16%)
 
-### Exam Objectives
-- Explain Asset Management core concepts and capabilities.
-- Given a scenario, implement a solution using the appropriate out-of-the-box Asset Management functionality.
+### You already know
+Assets, subscriptions, amendments, renewals, cancellations, co-termination, proration.
 
-### Core Data Model — Asset Lifecycle Management (ALM)
+### What's new for you
 
-| Object | Purpose | Key Fields & Exam Rules |
+| Object | Role | Key facts |
 |---|---|---|
-| `Asset` | Single source of truth for ALL customer-owned products (One-Time, Term-Defined, Evergreen) | `HasLifecycleManagement = true`, `LifecycleStartDate`, `LifecycleEndDate` (**null** for One-Time and Evergreen), `CurrentQuantity`, `CurrentMrr`, `CurrentAmount`. |
-| `AssetStatePeriod` | Time-sliced snapshot of an Asset's state over a date range | `StartDate`, `EndDate`, `Quantity`, `Mrr`, `Amount`. Amendments, ramps, and renewals add/split periods while preserving full historical MRR/ARR accuracy. |
-| `AssetAction` | Audit log of every lifecycle event | `Category` (Initial Sale, Upsell, Downsell, Renewal, Cancellation, Crossgrade, etc.), `ActionDate`, `QuantityChange`, `MrrChange`, `Amount`. |
-| `AssetActionSource` | Traceability link from `AssetAction` to the originating transaction | References `OrderItem` (or external/migrated reference); stores `TotalInitialSaleAmount`, `TotalQuantity`, `StartDate`, `EndDate`. |
-| `AssetContractRelationship` | Links an `Asset` to its governing `Contract` | Required when contracts are associated with orders so contract-based Amendments and Renewals locate the right Assets. |
+| `Asset` | Unified record for one-time, term-defined, evergreen | `HasLifecycleManagement` is **system populated** and cannot be switched; `LifecycleStartDate` / `LifecycleEndDate` are system populated from state periods; `CurrentQuantity`, `CurrentMrr` come from the current state period; `CurrentAmount` is reserved for future use |
+| `AssetStatePeriod` | State over a date range | Quantity, MRR, amount per period |
+| `AssetAction` | Lifecycle event log | Category, quantity/MRR change |
+| `AssetActionSource` | Link to source | `OrderItem`; `TotalInitialSaleAmount`, `TotalQuantity` |
+| `AssetContractRelationship` | Asset ↔ contract | Needed for contract-based ARC |
 
-### Key ALM Capabilities
-- **Assetization:** Automatically creates or updates `Asset`, `AssetStatePeriod`, `AssetAction`, and `AssetActionSource` upon Order activation (or via Flow/API) for Lifecycle-Managed products.
-- **Amend, Renew, Cancel (ARC):**
-  - Executed via standard Revenue Cloud Flows/APIs from the Account, Contract, or Asset.
-  - Generates an Amendment, Renewal, or Cancellation **Quote** or **Order** with automatic proration and negative/positive delta quantities.
-  - Supports **Co-termination** (aligning add-on end dates to existing asset/contract end dates) and **Early Renewal**.
-- **Migrated & Manually Created Assets (Verified Salesforce Help Requirements):**
-  To ensure Amend, Renew, and Cancel (ARC) work properly on migrated/manual Assets:
-  1. Create corresponding `AssetStatePeriod`, `AssetActionSource`, and (if contracted) `AssetContractRelationship` records.
-  2. Set `LifecycleEndDate` to **null** for **One-Time** and **Evergreen** products.
-  3. Populate `TotalInitialSaleAmount` and `TotalQuantity` on `AssetActionSource`.
-  4. Format `LifecycleStartDate` in **24-hour increments**.
-- **Time-Aware Fulfillment (ALM + DRO):** DRO evaluates the Asset's state changes across dates to automatically determine fulfillment actions (**Add**, **Modify**, **Disconnect**).
+- **Assetization** happens from activated orders (Assetize Order permission set; ARC actions run through the flow set in Revenue Settings).
+- **ARC** (amend, renew, cancel) creates amendment/renewal/cancellation quotes or orders; negative and zero quantities represent reductions.
+- **Migrated / manual assets** (Salesforce Help): create `AssetStatePeriod`, `AssetActionSource`, and `AssetContractRelationship` if contracted; `LifecycleEndDate` null for one-time and evergreen; populate `TotalInitialSaleAmount` and `TotalQuantity` on `AssetActionSource`; `LifecycleStartDate` in 24-hour increments.
+- **Future-dated changes** and **early renewal** (including ramped assets) are documented lifecycle scenarios.
+- **Renewal price uplift:** fixed **Unit Price Uplift %** on quote line / order product / asset, or CPI-based uplift via **Price Revision Policy** and the Price Revision element. Uplift applies when the asset's pricing source is Last Transaction, and for term subscriptions.
+- Time-aware DRO compares order changes to asset state.
 
-> **Legacy CPQ (SBQQ) Trap — Domain 6:**
-> Legacy CPQ split recurring items into `SBQQ__Subscription__c` and one-time items into `Asset`. Revenue Cloud unifies **everything** into standard `Asset` + `AssetStatePeriod` + `AssetAction` + `AssetActionSource`. For reporting historical MRR/ARR over time, always query `AssetStatePeriod` (and `AssetAction` for expansion/churn deltas), never a Subscription object.
+### Exam traps
+- No `SBQQ__Subscription__c`: everything is `Asset` + state periods + actions.
+- `HasLifecycleManagement` is not an admin checkbox.
+- Evergreen/one-time with an end date breaks ARC on migrated assets.
+- Point-in-time MRR → `AssetStatePeriod`; event deltas → `AssetAction`.
+
+### Key decisions
+| Requirement | Choose / check |
+|---|---|
+| ARC fails on migrated assets | State periods, action sources, contract relationships, end date rules |
+| Renewal at same asset lineage | Renewal action (extends lifecycle, adds state period and Renewal action) |
+| Automatic renewal increase | Unit Price Uplift or Price Revision Policy |
+| Add-on ends with existing asset | Co-termination on amendment |
 
 ---
 
 ## Domain 7: Invoice Management (7%)
 
-### Exam Objectives
-- Explain Invoice Management core concepts and capabilities.
-- Given a scenario, implement a solution using the appropriate out-of-the-box Invoice Management functionality.
+### You already know
+Billing schedules conceptually, invoices, credit notes, payments, taxes.
 
-### Core Billing & Invoicing Mechanics (Verified)
-- **Billing Policy, Billing Treatment & Billing Treatment Items:**
-  - A **Billing Policy** is assigned to a product and contains one or more **Billing Treatments** (one marked default), which in turn contain **Billing Treatment Items** defining billing type (Full, Percentage, Flat Amount, Milestone) and timing (In Advance vs. In Arrears, billing period alignment).
-  - **Exclude from Billing:** If a Billing Treatment has `Exclude from Billing = Yes`, the Order Product **does not** generate a Billing Schedule and is not invoiced.
-- **Triggering Point — Order Activation:**
-  - When an **Order is activated**, the **Order to Billing Schedule API** is invoked automatically to create **Billing Schedules** and **Billing Schedule Groups** for eligible Order Products.
-  - Non-activated Orders **never** generate Billing Schedules and cannot be invoiced.
-- **BillingScheduleGroup:**
-  - Represents a **consolidated view of all Billing Schedules** related to the Order Items generated from **one Asset**—spanning the initial order AND subsequent amendment/renewal orders.
-  - Holds fields like `BillDayOfMonth`, `BillToContactId`, and `AnchorProdtBillingSchdGrpId` (for usage-based anchor product grants). Requires the **Billing Admin** permission set for full access.
-- **Invoice Grouping Logic:**
-  - By default, Order Products sharing the same **Account**, **Currency**, and **Payment Term** are grouped onto a **single Invoice** (further configurable via Invoice Grouping settings on Billing Schedules).
-- **Invoice Generation Methods:**
-  1. **Billing Batch Scheduler:** Automates bulk invoice generation on a recurring schedule (daily/monthly) based on target billing date.
-  2. **Manual / On-Demand Generation:** Generate an invoice directly for a specific Account or Order (or via Billing APIs).
-  - **Invoice Lifecycle:** Invoices start in **Draft** (editable/reviewable) and move to **Posted** (finalized/locked for accounting).
-- **Taxes, Legal Entities, Credit Memos & Payments:**
-  - **LegalEntity:** Segments invoicing, tax calculation, and accounting by corporate entity/subsidiary.
-  - **Tax Policy & Tax Treatment:** Connects to an internal or external **Tax Engine** (e.g., Avalara, Vertex) to calculate tax lines on quotes/invoices.
-  - **Credit Memos & Debit Memos:** Posted invoices cannot be edited or deleted; adjustments, refunds, or cancellation credits are issued as **Credit Memos** (and applied to open invoices or refunded).
-  - **Payments & Payment Gateways:** Record customer payments and apply them to Posted Invoices to reduce invoice balance.
+### What's new for you
 
-> **Legacy CPQ (SBQQ / blng) Trap — Domain 7:**
-> Replace legacy Salesforce Billing terms (`blng__BillingRule__c`, `blng__TaxRule__c`, Invoice Scheduler) with Revenue Cloud Billing core terms: **Billing Policy → Billing Treatment → Billing Treatment Item**, **BillingScheduleGroup** (consolidated per Asset), **BillingSchedule**, **Order to Billing Schedule API** (on Order activation), **Billing Batch Scheduler**, and **Tax Policy / Tax Treatment**.
+**Setup chain:** `BillingPolicy` → `BillingTreatment` (one default; **Exclude from Billing**) → `BillingTreatmentItem` (how much and when to bill). Products reference a billing policy.
+
+**Creation trigger:** on **order activation**, the Order to Billing Schedule API creates `BillingSchedule` and `BillingScheduleGroup` records for eligible order products. Draft orders are never billed.
+
+**`BillingSchedule`:** billing account, start date (from order item `ServiceDate`), end date (from order item `EndDate`), billing period amount, `BilledAmount`, billing method, cancellation date (schedules past it aren't invoiced), billing milestone plan, treatment references.
+
+**`BillingScheduleGroup`:** consolidated view of all billing schedules for order items generated from **one asset**, including amendments; `BillDayOfMonth`; anchor group link for usage.
+
+**Invoice generation:**
+- **Billing Batch Scheduler** (`BillingBatchScheduler`) triggers **Invoice Batch Runs** (`InvoiceBatchRun`); cadence Daily, Weekly, Monthly or Once; uses Invoice Batch Run Criteria; only Active schedulers run.
+- On demand for accounts or orders, or via API.
+- Default grouping: same **Account, Currency, Payment Term** → one invoice; invoice grouping can be defined on the billing schedule.
+- Invoices go Draft → Posted.
+
+**After invoicing:** credit memos (standalone or from invoices), debit memos, payments and refunds, payment schedules; rules can apply credit memos and payments automatically. Tax via tax policy / tax treatment and tax engine; `LegalEntity` for legal/accounting separation.
+
+### Exam traps
+- Legacy terms (`blng__BillingRule`, Invoice Scheduler) → core terms: Billing Policy/Treatment, Billing Batch Scheduler, Invoice Batch Run.
+- Posted invoices are corrected with credit memos, not edited.
+- One product not billed on an activated order → Exclude from Billing or missing policy/treatment.
+
+### Key decisions
+| Requirement | Choose |
+|---|---|
+| Product never billed | Billing Treatment with Exclude from Billing |
+| Milestone / percentage billing | Billing Treatment Items (milestone plan) |
+| Recurring bulk invoicing | Billing Batch Scheduler |
+| One-off invoice | Generate invoice for account/order |
+| Adjust a posted invoice | Credit memo |
+| Separate billing by subsidiary | Legal Entity |
 
 ---
 
-## Quick-Reference Cheat Sheet
+## Cheat sheet
 
-### Legacy Salesforce CPQ (SBQQ / blng) vs. Agentforce Revenue Management (Core)
+### Legacy CPQ / Billing vs Revenue Cloud on core
 
-| Capability | Legacy CPQ / Billing (`SBQQ` / `blng`) | Agentforce Revenue Management (Core) |
+| Need | Legacy (`SBQQ` / `blng`) | Revenue Cloud on core |
 |---|---|---|
-| Subscriptions & Assets | `SBQQ__Subscription__c` + `Asset` | Unified `Asset` + `AssetStatePeriod` + `AssetAction` + `AssetActionSource` |
-| Selling Terms (Monthly/Annual/One-Time) | Fields on `Product2` / multiple SKUs | `ProductSellingModel` + `ProductSellingModelOption` + PSM-linked `PricebookEntry` |
-| Reusable Product Attributes | Per-product Configuration Attributes | `AttributeDefinition` inherited via `ProductClassification` |
-| Bundles & Options | Product Feature + Product Option | `ProductComponentGroup` + `ProductRelatedComponent` + `ProductRelationshipType` |
-| Configurator Rules | Product Rules (Validation/Selection/Alert) | BRE Configuration Rules **OR** Constraint Rules Engine (CML) — mutually exclusive |
-| Pricing Engine | Fixed Price Waterfall + Price Rules + QCP | Customizable **Pricing Procedure** (BRE) + **Pricing Recipe** + **Decision Tables** |
-| Custom Field Propagation | Automatic Twin Fields | Extended **Context Definition** + **Context Mappings** |
-| Deal Approvals | Advanced Approvals (`sbaa`) | Native **Salesforce Flow Approvals** (Flow Orchestration) |
-| Order Fulfillment | External / Custom Apex | **Dynamic Revenue Orchestrator (DRO)** (Decomposition + Fulfillment Plans/Steps) |
-| Billing & Invoicing | `blng__BillingRule` + Invoice Scheduler | **Billing Policy/Treatment** + **BillingScheduleGroup** + **Billing Batch Scheduler** |
+| Subscriptions | `SBQQ__Subscription__c` + Asset | `Asset` + `AssetStatePeriod` + `AssetAction` + `AssetActionSource` |
+| Terms | Subscription fields / multiple SKUs | `ProductSellingModel` + `ProductSellingModelOption` + PSM on `PricebookEntry` |
+| Attributes | Configuration Attributes | `AttributeDefinition`, `ProductClassification`, `ProductAttributeDefinition` |
+| Bundles | Features + Options | `ProductComponentGroup` + `ProductRelatedComponent` + `ProductRelationshipType` |
+| Config rules | Product Rules | BRE configuration rules **or** CML (not both at runtime) |
+| Pricing | Fixed waterfall, Price Rules, QCP | Pricing Procedure elements + Decision Tables + Pricing Recipe; Procedure Plans / Sales Transaction Types |
+| Custom field propagation | Twin Fields | Extended context definition + mappings |
+| Approvals | Advanced Approvals (`sbaa`) | Flow approval processes (Advanced Approvals in Revenue Cloud) |
+| Contracted prices | Contracted Prices | `ContractItemPrice` |
+| Fulfillment | Custom | DRO: decomposition + fulfillment plans/steps |
+| Billing | `blng` rules, Invoice Scheduler | Billing Policy/Treatment, Billing Schedule/Group, Billing Batch Scheduler |
 
-### 10 Golden Exam Rules (Summer '25)
-1. **Never edit predefined Context Definitions directly** — always Extend (clone), map custom fields, Activate, and set as default.
-2. **Always Refresh Decision Tables** after loading or modifying pricing/qualification data or deploying to a new org.
-3. **Enabling Constraint Rules Engine (CML) disables BRE Configuration Rules** — export/convert BRE rules to CML if switching.
-4. **One `Product2` can have multiple `ProductSellingModelOption` records** (One-Time, Term-Defined, Evergreen), each needing its own `PricebookEntry`.
-5. **Use `ProductClassification` + `AttributeDefinition`** to prevent SKU explosion across product variants.
-6. **Order Activation is the key trigger** for DRO Fulfillment, Assetization, and the Order to Billing Schedule API.
-7. **Migrated Assets need `AssetStatePeriod`, `AssetActionSource` (`TotalInitialSaleAmount`, `TotalQuantity`), and `AssetContractRelationship`** for ARC to work; `LifecycleEndDate` must be `null` for One-Time and Evergreen products.
-8. **`BillingScheduleGroup` consolidates all Billing Schedules for one Asset** across initial and amendment orders.
-9. **Default Invoice Grouping** combines eligible Order Products with the same **Account, Currency, and Payment Term**; `Exclude from Billing = Yes` skips Billing Schedule creation entirely.
-10. **Consultant Best Practice:** Always prefer out-of-the-box declarative capabilities (PCM, BRE, Context Service, Flows, standard Connect APIs) over custom Apex, and always plan phased rollouts with separate metadata + reference-data deployment pipelines.
+### Golden rules
+1. Extend, map, activate, select the context definition.
+2. Refresh/sync Decision Tables after data changes or deployment.
+3. CML enabled ⇒ BRE configuration rules stop running.
+4. One product, many selling models; price book entry per selling model.
+5. Order activation ⇒ DRO, assetization, billing schedules.
+6. Migrated assets need state periods, action sources (totals), contract relationships; null end date for one-time/evergreen.
+7. Billing Schedule Group = all schedules for one asset.
+8. Default invoice grouping = Account + Currency + Payment Term.
+9. Buttons run flows configured in Revenue Settings.
+10. Prefer out-of-the-box configuration; separate metadata and data deployment.
